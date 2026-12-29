@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayşegül Dağ — Tuval, analog fotoğraf ve kolaj</title>
+  <meta name="description" content="Ayşegül Dağ’ın tuval çalışmalarını ve analog fotoğraf kolajlarını inceleyin. Sanatçının kullandığı malzemeleri keşfedin ve Ayşegül’e ulaşın.">
+  <link rel="icon" href="malzeme/gul-pembe.webp">
+  <link rel="stylesheet" href="css/sayfa.css">
+  <link rel="stylesheet" href="css/kagit.css">
+  <link rel="stylesheet" href="css/atolye.css">
+  <script defer src="eserler/katalog.js"></script>
+  <script defer src="js/galeri.js"></script>
+  <script defer src="js/atolye.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <path id="arrow" d="M3 12Q10 11 21 12M13 4L21 12L13 20"/>
+    <path id="star" d="M33 4L26 64M3 28L60 36M11 8L50 55M6 50L56 12"/>
+    <path id="loop" d="M8 32C28 5 181 -1 192 22S36 56 12 39S99 2 151 9"/>
+  </defs>
+</svg>
+<header>
+  <a class="brand" href="#bas" aria-label="Ayşegül Dağ">
+    <svg viewBox="0 0 64 68" aria-hidden="true"><use href="#star"/></svg><span>Ayşegül Dağ</span>
+  </a>
+  <nav aria-label="Ana menü">
+    <a href="#calismalar">Eserler</a><a href="#aysegul">Hakkımda</a><a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="instagram" href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @lulashel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>@lulashel</span>
+  </a>
+</header>
+<main>
+  <section id="bas" aria-label="Eser seçkisi">
+    <div class="desk">
+      <button class="paper one" data-work="kagit-39" aria-label="Kâğıt 39">
+        <img src="eserler/kagit/kagit-39.webp" alt="Çiçek ve masa fotoğraflarına karışan sarı boya">
+      </button>
+      <button class="paper two" data-work="tuval-01" data-view="1" aria-label="Tuval 01, detay">
+        <img src="eserler/tuval/tuval-01-1.webp" srcset="onizleme/tuval-01-1.webp 540w, eserler/tuval/tuval-01-1.webp 2000w" sizes="(max-width:680px) 40vw, 27vw" width="2000" height="1333" style="height:auto" alt="Pembe, sarı ve mor boyanın kabarık katmanları">
+      </button>
+      <button class="paper three" data-work="kagit-17" aria-label="Kâğıt 17">
+        <img src="eserler/kagit/kagit-17.webp" alt="Mavi ve griye karışan iki deniz fotoğrafı">
+      </button>
+      <button class="paper four" data-work="kagit-29" aria-label="Kâğıt 29">
+        <img src="eserler/kagit/kagit-29.webp" alt="Bir sokağı çevreleyen yeşil ve sarı dokular">
+      </button>
+      <img class="piece flower" src="malzeme/gul.webp" alt="">
+      <div class="signature">
+        <svg class="piece rays" viewBox="0 0 70 64" aria-hidden="true"><path d="M5 39L32 49M21 8L42 34M56 3L58 29"/></svg>
+        <img class="piece stroke" src="malzeme/firca.webp" alt="">
+        <h1><img src="malzeme/isim.webp" fetchpriority="high" alt="Ayşegül Dağ"></h1>
+        <p>Tuval <i></i> Analog fotoğraf <i></i> Kolaj</p>
+      </div>
+    </div>
+    <a class="down" href="#calismalar">Eserleri gör <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+
+  <section id="calismalar">
+    <div class="edge" aria-hidden="true"></div>
+    <h2>Eserler</h2>
+    <div id="filters" role="group" aria-label="Eser türü">
+      <button aria-pressed="true" data-filter="">Tümü <span>47</span></button>
+      <button aria-pressed="false" data-filter="tuval">Tuval <span>5</span></button>
+      <button aria-pressed="false" data-filter="kagit">Kâğıt <span>42</span></button>
+    </div>
+    <div id="collection"></div>
+    <div id="pages" role="group" aria-label="Galeri sayfaları">
+      <button id="earlier">← Önceki</button>
+      <span id="range" role="status"></span>
+      <button id="later">Sonraki →</button>
+    </div>
+    <button id="try" aria-controls="kit" aria-expanded="false"><img src="malzeme/boya-0.webp" alt="">Sayfayı boya</button>
+  </section>
+
+  <section id="aysegul">
+    <span class="edge" aria-hidden="true"></span>
+    <div class="portrait">
+      <button class="paper" data-work="tuval-02" data-view="5" aria-label="Tuval 02, mekân fotoğrafı"><img loading="lazy" src="eserler/tuval/tuval-02-5.webp" srcset="onizleme/tuval-02-5.webp 540w, eserler/tuval/tuval-02-5.webp 1333w" sizes="(max-width:680px) 43vw, 22vw" alt="Çiçeklerin arkasında pembe tuval"></button>
+      <button class="paper" data-work="tuval-03" data-view="1" aria-label="Tuval 03, detay"><img loading="lazy" src="eserler/tuval/tuval-03-1.webp" srcset="onizleme/tuval-03-1.webp 540w, eserler/tuval/tuval-03-1.webp 1333w" sizes="(max-width:680px) 32vw, 16vw" alt="Gri boya üzerinde renkli çizgiler"></button>
+    </div>
+    <div>
+      <h2>Merhaba, ben Ayşegül.</h2>
+      <p>İstanbul’da yaşıyorum. Tuval üzerine resimler yapıyor, çektiğim analog fotoğraflarla kolajlar oluşturuyorum.</p>
+      <p>Bazen bir fotoğraftaki rengi kâğıdın üzerinde devam ettiriyorum. Boyayı parmaklarımla yayıyorum. Fotoğrafın kenarına bir yaprak, biraz kum ya da bir ruj izi ekliyorum.</p>
+      <a class="write" href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">Bana yaz ↗</a>
+    </div>
+  </section>
+  <section id="iletisim">
+    <div class="edge" aria-hidden="true"></div>
+    <img class="piece" src="malzeme/gul.webp" alt="" loading="lazy">
+    <h2>İletişim</h2>
+    <p>Eserlerim veya birlikte çalışmak için bana Instagram’dan yazabilirsin.</p>
+    <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">@lulashel <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+</main>
+<footer>
+  <strong>Eserler © Ayşegül DAĞ</strong>
+  <a href="#bas">Başa dön ↑</a>
+  <small lang="en">Developed by <a href="https://github.com/osmanesad" rel="noopener noreferrer" target="_blank">@G0324D</a></small>
+</footer>
+
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="bar">
+    <button id="prev" aria-label="Önceki eser"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+    <div aria-live="polite"><h2 id="caption"></h2><span id="position"></span></div>
+    <button id="next" aria-label="Sonraki eser"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+    <button id="close" aria-label="Kapat" autofocus>×</button>
+  </div>
+  <div id="frame"><button id="zoom" aria-pressed="false" aria-label="Yakınlaştır" aria-describedby="large"><img alt="" id="large"></button></div>
+  <div id="views" role="group" aria-label="Diğer açılar"></div>
+  <select id="angle" aria-label="Eserin farklı açıları"></select>
+  <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">Bu eser için Ayşegül’e yaz ↗</a>
+</dialog>
+
+<canvas id="layer" tabindex="-1" aria-label="Boyama alanı. Oklarla gezin, boşluk tuşuyla iz bırakın."></canvas>
+<div id="kit" role="region" aria-label="Atölye" hidden>
+  <button id="reopen" aria-label="Boyaları aç"><img loading="lazy" src="malzeme/boya-0.webp" alt=""></button>
+  <div id="tray">
+    <div id="tools" hidden>
+      <p>Ne ile iz bırakmak istersin?</p>
+      <div id="materials"></div>
+    </div>
+    <div class="strip">
+      <div id="colors" role="group" aria-label="Boya renkleri"></div>
+      <button id="options" aria-expanded="false" aria-controls="tools"><b>Malzemeler</b> <span aria-hidden="true">+</span></button>
+    </div>
+    <div id="mode" hidden>
+      <span id="selected"></span>
+      <div role="group" aria-label="Dokunma biçimi">
+        <button id="tap" aria-pressed="true">Dokun</button>
+        <button id="draw" aria-pressed="false">Çiz</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <div id="actions" hidden>
+    <button id="undo">Geri al</button>
+    <button id="clear">Temizle</button>
+    <button id="done">Bitir</button>
+  </div>
+</div>
+</body>
+</html>
