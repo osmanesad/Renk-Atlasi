@@ -64,7 +64,7 @@ tests/
 
 ## Üretim / hosting
 
-Osman sunucu sürümünün çalıştığını doğruladı: https://dasecoffee.co/renkatlasi.html. Önceki tek HTML ile cPanel 500 hatası alındı; dosyalar ayrı WebP/CSS/JS olarak sunulduğunda sorun giderildi. Kesin 500 nedeni sunucu loglarından doğrulanmadı.
+Osman sunucu sürümünün çalıştığını doğruladı: https://osmanesad.com/renkatlasi.html. Önceki tek HTML ile cPanel 500 hatası alındı; dosyalar ayrı WebP/CSS/JS olarak sunulduğunda sorun giderildi. Kesin 500 nedeni sunucu loglarından doğrulanmadı.
 
 `public/` içeriği statik dosyalardır. Klasörün içindekileri cPanel'deki ilgili web köküne yükle; public klasörünün kendisini yükleme. İki Renk Atlası giriş HTML'i aynı kalmalıdır. `aysegul.html` zaten yayındaysa mevcut sürümün yedeğini al; yalnızca kullanıcı isterse paketteki sürümle değiştir. Başka sayfalara ve .htaccess'e dokunma. Mevcut dosyaların yedeğini al. Paket, PHP, Supabase, ödeme, oturum hesabı veya arka uç gerektirmez. Codex geliştirme sırasında canlı sitede değişiklik yapmamalı; son paket kullanıcıya teslim edilip onun onayıyla yüklenmeli.
 
