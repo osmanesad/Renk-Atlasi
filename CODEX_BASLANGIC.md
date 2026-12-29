@@ -1,0 +1,7 @@
+# Codex'e ilk görev
+
+Bu klasörde iki oyun var: Söğürmeli Yokuş (ilk hikâye oyunu) ve çalışan Ayşegül’ün Renk Atlası v3.0. README.md, AGENTS.md, STORY.md ve ROADMAP.md'yi oku. İki oyunu ve aralarındaki bağlantıyı koru; yeni modüller Renk Atlası’nda geliştirilsin. Önce mevcut yapıyı ve işleyişi incele, testleri çalıştır, çalışan sürümün tabanını koru. Sonra dört modülün uygulanması için kısa bir teknik plan oluştur ve **1. Yaşayan Sokaklar** modülünü geliştirerek başla.
+
+İlk oynanabilir prototip: sarı gözlü siyah kedi ile gece kafesi temalı 2D piksel sokakta gezinme; klavye ve mobil yön kontrolleri; en az bir etkileşimli keşif/malzeme; mevcut yapboza geçiş ve bitirdikten sonra keşif ortamına dönme. Mevcut ilk resim öğreticisi, 8 durak, 42 eser galerisi, 3×3/4×4, dokunmatik ve kayıtların çalışmaya devam etmesi şart.
+
+Sonra sırasıyla **2. Kolaj Atölyesi**, **3. Anı Defteri**, **4. Kediyle Etkileşim** modüllerini ROADMAP.md kabul koşullarına göre küçük, test edilebilir aşamalarla geliştir. Mevcut işlevleri yeniden yazıp kaybetme. Her aşamada test çalıştır, yeni test ekle, gerçek tarayıcının mümkünse masaüstü ve mobil görünümünde doğrula ve durumu raporla. Yeni özelliklerden sonra statik cPanel dağıtım paketini ayrı hazırla; canlı sunucuya dokunma. Önceki cPanel 500 sorunundan kaçınmak için görsel dosyaları harici WebP olarak tut. DASE Coffee kimliği kullanma: eser sahibi Ayşegül DAĞ, tasarım ve geliştirme Mason Dase, destek Yapay zekâ. Bilinmeyen gerçek anıları uydurma; oyun rahat, meraklı, yaratıcı ve cezalandırmasız olmalı.

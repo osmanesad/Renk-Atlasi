@@ -1,0 +1,7 @@
+{
+  "name": "renk-atlasi",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Ayşegül'ün Renk Atlası - tarayıcı oyunu",
+  "scripts": {"test":"node tests/smoke.cjs && node tests/assets.cjs","serve":"python3 -m http.server 8000 --directory public"}
+}

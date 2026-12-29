@@ -1,0 +1,10 @@
+RENK ATLASI - cPanel kurulum
+
+ZIP dosyasini public_html icinde acin. Iki HTML dosyasinin ve renk-atlasi-assets klasorunun public_html icinde ayni seviyede oldugunu kontrol edin.
+Varsa eski HTML dosyanizin once yedegini alin.
+https://dasecoffee.co/renkatlasi.html veya https://dasecoffee.co/renk-atlasi.html
+PHP, veritabani veya .htaccess ayari gerekmiyor. Mevcut site ayarlarina dokunmayin.
+Dosyalar icin 644, klasorler icin 755 izinleri normaldir.
+Hata 500 devam ederse cPanel > Metrics > Errors kaydini inceleyin.
+
+Codex proje paketi: public/ klasorunun icerigi dagitilir. aysegul.html ilk oyunun son surumudur. Canli sunucuda zaten varsa yedek almadan ve kullanici onayi olmadan ustune yazmayin.
