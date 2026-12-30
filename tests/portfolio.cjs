@@ -39,7 +39,9 @@ for (const [,id,i,src] of html.matchAll(/data-work="([^"]+)"(?: data-view="(\d+)
   assert.equal(byId.get(id).views[i||0].src,src);
 }
 for (const [,src] of html.matchAll(/(?:href|src)="(?!https:|#)([^"]+)"/g)) {
-  assert.ok(fs.existsSync(path.join(site,src)),src);
+  const pathname = src.split(/[?#]/)[0];
+  const target = pathname.endsWith('/') ? pathname+'index.html' : pathname;
+  assert.ok(fs.statSync(path.join(site,target)).isFile(),src);
   if (src.endsWith('.js')) new vm.Script(read(src),{filename:src});
   if (src.endsWith('.css')) {
     for (const [,asset] of read(src).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
@@ -65,7 +67,7 @@ assert.equal(model.fields({}).length,0);
 assert.equal(model.fields({year:2020,technique:'a',materials:['a','b'],dimensions:'c',series:'d',artistNote:{tr:'e'}}).length,6);
 const base = 'https://ayseguldag.com/';
 const sitemap = read('sitemap.xml');
-assert.equal((sitemap.match(/<loc>/g)||[]).length,works.length+1);
+assert.equal((sitemap.match(/<loc>/g)||[]).length,works.length+2);
 assert.ok(read('robots.txt').includes(base+'sitemap.xml'));
 const jsonld = page=>JSON.parse(page.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
 assert.equal(jsonld(html)['@type'],'Person');
@@ -105,3 +107,23 @@ function checkIcons(markup) {
 checkIcons(html);
 for (const work of works) checkIcons(read(model.path(work)));
 console.log('PASS: vector controls and mobile home screen icon');
+
+const play = read('renk-atlasi/index.html');
+assert.ok(html.includes('href="renk-atlasi/"') && sitemap.includes('<loc>'+base+'renk-atlasi/</loc>'));
+assert.ok(play.includes('href="../#renk-atlasi"') && play.includes('@G0324D'));
+for(const alias of ['renkatlasi.html','renk-atlasi.html']) assert.equal(play,read('renk-atlasi/'+alias));
+assert.ok(fs.readFileSync(path.join(site,'renk-atlasi/aysegul.html')).equals(fs.readFileSync(path.join(site,'../public/aysegul.html'))));
+const gameFiles = 'renk-atlasi-assets/';
+const bundled = vm.runInNewContext(read('renk-atlasi/'+gameFiles+'art.js')+'\nART');
+const standalone = vm.runInNewContext(read('../public/'+gameFiles+'art.js')+'\nART');
+assert.equal(bundled.length,42);
+for (const [i,entry] of bundled.entries()) {
+  const key = 'kagit-'+String(i+1).padStart(2,'0');
+  assert.equal(entry.src,'../'+byId.get(key).views[0].src);
+  assert.ok(fs.readFileSync(path.join(site,'renk-atlasi',entry.src)).equals(fs.readFileSync(path.join(site,'../public',standalone[i].src))));
+}
+for (const file of fs.readdirSync(path.join(site,'../public',gameFiles))) {
+  if (file==='art.js'||file==='images') continue;
+  assert.ok(fs.readFileSync(path.join(site,'renk-atlasi',gameFiles,file)).equals(fs.readFileSync(path.join(site,'../public',gameFiles,file))),file);
+}
+console.log('PASS: bundled Atlas, portfolio return, story and all matching artwork files');

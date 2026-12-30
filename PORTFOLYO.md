@@ -1,10 +1,17 @@
-# Ayşegül Dağ portfolyosu · Revizyon 2.2
+# Ayşegül Dağ portfolyosu · Revizyon 2.3
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-rev22-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
+`ayseguldag-rev23-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Oyunlar `renk-atlasi/` altında yer alır. Eski portfolyo ve sunucu ayarları pakete eklenmez.
+
+## Renk Atlası
+
+- Menüdeki Oyun bağlantısı, ziyaretçiyi galerinin altındaki tanıtıma götürür. “Renk Atlası’nı oyna” oyunun ana ekranını, “Kâğıt 01’i birleştir” ilk kolajı açar.
+- Kâğıt çalışmalarının görüntüleyicisindeki oyun bağlantısı doğrudan eşleşen yapbozu açar. Örneğin `/renk-atlasi/?eser=kagit-17` ile Kâğıt 17 oynanabilir. “Esere dön” portfolyodaki aynı eseri açar. Tuval çalışmalarında oyun bağlantısı gösterilmez.
+- Oyun kaynakları `public/` altında tutulur. Oyun veya portfolyo şablonunu değiştirdiğinde proje kökünde `node scripts/portfolyo.cjs` çalıştır. Bu komut `scripts/atlas.cjs` ile 42 özgün görseli karşılaştırır, portfolyodaki dosyalara bağlar ve ilk oyunun kopyasını değiştirmeden ekler. Bağımsız `public/` sürümü kendi görsellerini kullanmayı sürdürür.
+- Portfolyo paketi alan adının web kökünde çalışır. `renk-atlasi/` dizini görselleri `eserler/kagit/` dizininden okur. `index.html`, `renkatlasi.html` ve `renk-atlasi.html` eşdeğerdir. Oyun kayıtları tarayıcıda alan adına göre tutulur. Başka bir alan adındaki kayıtlar otomatik olarak taşınmaz.
 
 ## Portfolyo
 

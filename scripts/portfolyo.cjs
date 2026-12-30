@@ -8,6 +8,7 @@ const write = (name,data) => fs.writeFileSync(path.join(root,name),data);
 const model = vm.runInNewContext(read('eserler/katalog.js')+'\n'+read('js/model.js')+'\nportfolio');
 const {all,lang,title,local,fields,slug} = model;
 const site = 'https://ayseguldag.com/';
+require('./atlas.cjs')(root,model);
 const person = {'@type':'Person','@id':site+'#aysegul',name:'Ayşegül Dağ',url:site,sameAs:['https://www.instagram.com/lulashel/']};
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 if (all.some(w=>!slug(w)) || new Set(all.map(slug)).size!==all.length) throw Error('Her eserin benzersiz bir adresi olmalı.');
@@ -72,7 +73,7 @@ ${viewer}
 }
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-  ['',...all.map(model.path)].map(p=>'  <url><loc>'+site+p+'</loc></url>').join('\n')+'\n</urlset>\n');
+  ['','renk-atlasi/',...all.map(model.path)].map(p=>'  <url><loc>'+site+p+'</loc></url>').join('\n')+'\n</urlset>\n');
 
 // Derivatives are separate, aspect-preserving copies. Never write to eserler/.
 async function previews() {

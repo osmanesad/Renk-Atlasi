@@ -151,7 +151,7 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
   .down{bottom:14%;left:32%}
 }
 @media(max-width:680px){
-  nav{gap:clamp(10px,3.7vw,24px);position:static;transform:none}
+  nav{gap:clamp(4px,10vw - 28px,22px);position:static;transform:none}
   nav a{font-size:clamp(14px,3.8vw,16px);letter-spacing:0}
   .brand img{width:31px;border-radius:6px}
   nav a{min-width:44px}
@@ -191,6 +191,48 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
   .signature{width:39%}
   .signature p{font-size:14px}
   .down{left:50%}
+}
+/* The preview uses the four quarters of the first puzzle, in their original positions. */
+#renk-atlasi{
+  display:grid;grid-template-columns:minmax(0,435px) minmax(0,515px);
+  align-items:center;justify-content:center;gap:9%;padding:88px 8% 155px;
+}
+.atlas-kicker{color:var(--berry);font:600 clamp(23px,2vw,32px)/1.25 var(--hand);margin-bottom:12px}
+#atlas-title{font-size:clamp(38px,4.4vw,64px)}
+#atlas-title em{display:block;color:var(--berry)}
+.atlas-copy h2+p{font-size:clamp(17px,1.35vw,20px);line-height:1.62;max-width:43ch;margin:20px 0 26px;text-wrap:pretty}
+.atlas-start,#playArt:not([hidden]){
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;
+  border-radius:28px;padding:10px 20px;font-weight:600;
+}
+.atlas-start{background:var(--ink);color:var(--light);font-size:17px}
+.atlas-start:hover{background:var(--berry);color:var(--light)}
+.atlas-start img{width:29px;image-rendering:pixelated;border-radius:50%}
+.puzzle-preview{display:grid;gap:32px;justify-items:center;font:italic 400 20px/1.4 var(--serif)}
+.puzzle-preview .icon{margin-left:4px}
+.fragments{display:grid;width:95%;grid-template-columns:1fr 1fr;aspect-ratio:940/700;transform:rotate(-4deg)}
+.fragments i{background:url(../eserler/kagit/kagit-01.webp) 0 0/200% 200%;box-shadow:1px 7px 15px #321a2026;transition:transform .4s ease,box-shadow .4s}
+.fragments i:first-child{transform:translate(-3%,-4%) rotate(-2deg)}
+.fragments i:nth-child(2){background-position:100% 0;transform:translate(7%,-10%) rotate(7deg)}
+.fragments i:nth-child(3){background-position:0 100%;transform:translate(-6%,6%) rotate(-3deg)}
+.fragments i:last-child{background-position:100% 100%;transform:translate(3%,3%)}
+.puzzle-preview:is(:hover,:focus-visible,:active) i{transform:none;box-shadow:none}
+#playArt:not([hidden]){color:var(--light);border:1px solid #fff8ed66;font-size:15px;padding:6px 16px;min-height:44px}
+#playArt:not([hidden]):hover{color:var(--blush);border-color:currentColor}
+#playArt .icon{width:18px;height:18px}
+@media(max-width:850px){
+  #renk-atlasi{gap:7%;padding:62px 6% 108px}
+  #atlas-title{font-size:clamp(32px,4.3vw,38px)}
+}
+@media(max-width:680px){
+  #renk-atlasi{grid-template-columns:1fr;gap:34px;text-align:center;padding:32px 6% 84px}
+  .atlas-copy{grid-row:1}
+  .atlas-kicker{margin-bottom:6px}
+  #atlas-title{font-size:clamp(32px,9vw,43px)}
+  .atlas-copy h2+p{margin:14px auto 20px;font-size:16px}
+  .puzzle-preview{width:min(76%,303px);margin:auto;gap:21px;font-size:18px}
+  .atlas-start{font-size:16px}
+  #playArt:not([hidden]){font-size:14px;padding-inline:10px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

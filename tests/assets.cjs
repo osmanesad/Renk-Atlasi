@@ -31,12 +31,12 @@ for(const [,src] of p.matchAll(/<script src="([^"]+)"/g)){
 }
 console.log('PASS: script paths, unique IDs and static DOM references');
 for (const html of [first,p,alias]) {
- for (const [name,user] of [['Ayşegül DAĞ','lulashel'],['Mason Dase','masondase']]) {
-  const anchors = [...html.matchAll(/<a href="https:\/\/www\.instagram\.com\/(\w+)\/"[^>]*>([^<]+)<\/a>/g)];
-  assert(anchors.some(([,handle,label])=>handle===user && label===name+' @'+user));
- }
+  assert.match(html, /href="https:\/\/www\.instagram\.com\/lulashel\/"[^>]*>Ayşegül DAĞ @lulashel<\/a>/);
 }
-console.log('PASS: iki oyunda Instagram hesapları');
+assert.match(first,/href="https:\/\/www\.instagram\.com\/masondase\/"[^>]*>Mason Dase @masondase<\/a>/);
+assert.match(p,/Tasarım ve geliştirme · Mason Dase <a href="https:\/\/github\.com\/osmanesad"[^>]*>@G0324D<\/a>/);
+assert.ok(p.includes('Destek · Yapay zekâ'));
+console.log('PASS: original story credits and updated Atlas developer profile');
 for(const [rel,size] of [['icon',32],['apple-touch-icon',180]]){
  const src='renk-atlasi-assets/kralice-'+size+'.png';
  for(const html of [first,p,alias])assert(html.match(new RegExp('<link rel="'+rel+'"[^>]*>'))?.[0].includes('href="'+src+'"'));

@@ -10,9 +10,10 @@ main{overflow:clip}
 }
 
 #calismalar{--sheet:#dce5df}
+#renk-atlasi{--sheet:var(--paper)}
 #aysegul{--sheet:#efdcd4}
 #iletisim,footer{--sheet:var(--ink);color:var(--light)}
-#calismalar,#aysegul,#iletisim,footer{
+#calismalar,#renk-atlasi,#aysegul,#iletisim,footer{
   position:relative;isolation:isolate;
   --grain:color-mix(in srgb,var(--sheet) 94%,transparent);
   background-color:var(--sheet);

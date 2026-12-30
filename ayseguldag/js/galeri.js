@@ -135,6 +135,10 @@
     const work = sequence[index];
     const bar = $('views');
     $('caption').textContent = title(work);
+    const play = $('playArt');
+    play.hidden = !/^kagit-(0[1-9]|[1-3]\d|4[0-2])$/.test(work.id);
+    if (play.hidden) play.removeAttribute('href');
+    else play.href = new URL('renk-atlasi/?eser='+work.id,home).href;
     $('position').textContent = (index+1)+' / '+sequence.length;
     $('shareStatus').textContent = '';
     $('manual').hidden = true;
