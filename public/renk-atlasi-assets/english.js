@@ -2,7 +2,6 @@ const ui = createLanguage({
   "Ayşegül’ün Renk Atlası":"Ayşegül’s Color Atlas",
   "◈ RENK ATLASI":"◈ COLOR ATLAS",
   "Portfolyo":"Portfolio","Esere dön":"Back to artwork",
-  "← Söğürmeli Yokuş":"← Söğürmeli Yokuş (TR)",
   "Nasıl oynanır?":"How to play",
   "Analog fotoğraf · Piksel macera":"Film photography · Pixel adventure",
   "Ayşegül’ün":"Ayşegül’s","Renk Atlası":"Color Atlas",

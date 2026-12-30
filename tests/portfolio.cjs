@@ -42,10 +42,11 @@ for (const [,src] of html.matchAll(/(?:href|src)="(?!https:|#)([^"]+)"/g)) {
   const pathname = src.split(/[?#]/)[0];
   const target = pathname.endsWith('/') ? pathname+'index.html' : pathname;
   assert.ok(fs.statSync(path.join(site,target)).isFile(),src);
-  if (src.endsWith('.js')) new vm.Script(read(src),{filename:src});
-  if (src.endsWith('.css')) {
-    for (const [,asset] of read(src).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
-      assert.ok(fs.existsSync(path.join(site,path.dirname(src),asset)),src+' → '+asset);
+  if (/\.(js|css)$/.test(target)) assert.match(src,/\?v=[a-f0-9]{12}$/);
+  if (target.endsWith('.js')) new vm.Script(read(target),{filename:target});
+  if (target.endsWith('.css')) {
+    for (const [,asset] of read(target).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
+      assert.ok(fs.existsSync(path.join(site,path.dirname(target),asset)),src+' → '+asset);
     }
   }
 }
@@ -108,7 +109,15 @@ checkIcons(html);
 for (const work of works) checkIcons(read(model.path(work)));
 console.log('PASS: vector controls and mobile home screen icon');
 
+assert.match(read('css/sayfa.css'),/\.fragments i\s*\{[^}]*kagit-01\.webp/);
 const play = read('renk-atlasi/index.html');
+for (const page of [html,play,...works.map(w=>read(model.path(w)))]) {
+  assert.doesNotMatch(page,/aysegul\.html|Söğürmeli Yokuş/i);
+}
+for (const [,src,query] of play.matchAll(/(?:href|src)="(renk-atlasi-assets\/[^"?]+\.(?:css|js))([^"]*)"/g)) {
+  assert.ok(fs.statSync(path.join(site,'renk-atlasi',src)).isFile(),src);
+  assert.match(query,/^\?v=[a-f0-9]{12}$/,src);
+}
 assert.ok(html.includes('href="renk-atlasi/"') && sitemap.includes('<loc>'+base+'renk-atlasi/</loc>'));
 assert.ok(play.includes('href="../#renk-atlasi"') && play.includes('@G0324D'));
 for(const alias of ['renkatlasi.html','renk-atlasi.html']) assert.equal(play,read('renk-atlasi/'+alias));

@@ -16,13 +16,13 @@ assert.ok(!p.includes('data:image/webp;base64,'));console.log('PASS: 42 WebP, ik
 const first=fs.readFileSync(path.join(root,'aysegul.html'),'utf8');
 assert.ok(first.includes('Söğürmeli Yokuş'));
 assert.match(first,/location\.href\s*=\s*['"]renk-?atlasi\.html['"]/);
-assert.ok(p.includes('href="aysegul.html"'));
+assert.doesNotMatch(p,/aysegul\.html|Söğürmeli Yokuş/i);
 assert.ok(!first.includes('id="poemScreen"'));
 assert.match(first,/function\s+start\s*\(\s*\)\s*\{\s*beginGame\(\)\s*;?\s*\}/);
 for (const m of first.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
  if(m[1].trim()) new vm.Script(m[1]);
 }
-console.log('PASS: Söğürmeli Yokuş kaynak ve JS sözdizimi, iki yönlü bağlantı, şiirsiz açılış');
+console.log('PASS: Söğürmeli Yokuş kaynak ve JS sözdizimi, yalnızca Renk Atlası’na geçiş, şiirsiz açılış');
 const ids=[...p.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
 for(const [,src] of p.matchAll(/<script src="([^"]+)"/g)){

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-module.exports = function buildAtlas(root,model) {
+module.exports = function buildAtlas(root,model,write) {
   const source = path.resolve(__dirname,'../public');
   const target = path.join(root,'renk-atlasi');
   const assets = 'renk-atlasi-assets';
@@ -31,6 +31,6 @@ module.exports = function buildAtlas(root,model) {
     .replace('href="https://ayseguldag.com/#renk-atlasi"','href="../#renk-atlasi"')
     .replace('</head>','<link rel="canonical" href="https://ayseguldag.com/renk-atlasi/"></head>');
   for (const entry of ['index.html','renkatlasi.html','renk-atlasi.html']) {
-    fs.writeFileSync(path.join(target,entry),page);
+    write('renk-atlasi/'+entry,page);
   }
 };

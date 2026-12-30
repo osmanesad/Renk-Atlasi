@@ -4,11 +4,28 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname,'../ayseguldag');
 const read = name => fs.readFileSync(path.join(root,name),'utf8');
-const write = (name,data) => fs.writeFileSync(path.join(root,name),data);
+// Change local asset URLs when the contents change, including on artwork and game pages.
+const {createHash} = require('node:crypto');
+const versions = new Map();
+function write(name,data) {
+  const file = path.join(root,name);
+  if (name.endsWith('.html')) {
+    data = data.replace(/((?:href|src)=")((?:\.\.\/)?[\w/-]+\.(?:css|js)|(?:renk-atlasi\/)?renk-atlasi-assets\/kralice-32\.png)(?:\?v=[\da-f]+)?"/g,
+      (_,prefix,src)=>{
+        const asset = path.resolve(path.dirname(file),src);
+        if (!versions.has(asset)) {
+          const content = src.endsWith('.png') ? fs.readFileSync(asset) : fs.readFileSync(asset,'utf8').replace(/\r\n/g,'\n');
+          versions.set(asset,createHash('sha256').update(content).digest('hex').slice(0,12));
+        }
+        return prefix+src+'?v='+versions.get(asset)+'"';
+      });
+  }
+  fs.writeFileSync(file,data);
+}
 const model = vm.runInNewContext(read('eserler/katalog.js')+'\n'+read('js/model.js')+'\nportfolio');
 const {all,lang,title,local,fields,slug} = model;
 const site = 'https://ayseguldag.com/';
-require('./atlas.cjs')(root,model);
+require('./atlas.cjs')(root,model,write);
 const person = {'@type':'Person','@id':site+'#aysegul',name:'Ayşegül Dağ',url:site,sameAs:['https://www.instagram.com/lulashel/']};
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 if (all.some(w=>!slug(w)) || new Set(all.map(slug)).size!==all.length) throw Error('Her eserin benzersiz bir adresi olmalı.');

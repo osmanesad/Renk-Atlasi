@@ -1,14 +1,14 @@
-# Ayşegül Dağ portfolyosu · Revizyon 2.4
+# Ayşegül Dağ portfolyosu · Revizyon 2.4.2
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-rev24-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Oyunlar `renk-atlasi/` altında yer alır. Eski portfolyo ve sunucu ayarları pakete eklenmez.
+`ayseguldag-rev242-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Oyunlar `renk-atlasi/` altında yer alır. Eski portfolyo ve sunucu ayarları pakete eklenmez.
 
 ## Dil seçimi
 
-Portfolyo ve Renk Atlası ilk ziyarette Türkçe açılır. EN ve TR düğmeleri sayfayı yenilemeden dili değiştirir. Tarayıcı izin verirse tercih `aysegul-language-v1` anahtarında saklanır. Paylaşılabilir İngilizce bağlantılar için `/?lang=en`, `/eser/kagit-17.html?lang=en` veya `/renk-atlasi/?lang=en` kullan. Türkçeye doğrudan dönmek için `?lang=tr` ekle. Söğürmeli Yokuş Türkçe kalır.
+Portfolyo ve Renk Atlası ilk ziyarette Türkçe açılır. EN ve TR düğmeleri sayfayı yenilemeden dili değiştirir. Tarayıcı izin verirse tercih `aysegul-language-v1` anahtarında saklanır. Paylaşılabilir İngilizce bağlantılar için `/?lang=en`, `/eser/kagit-17.html?lang=en` veya `/renk-atlasi/?lang=en` kullan. Türkçeye doğrudan dönmek için `?lang=tr` ekle. Portfolyoda yalnızca Renk Atlası gösterilir. Söğürmeli Yokuş dosyası eski doğrudan bağlantılar için korunur.
 
 Portfolyo metinleri `ayseguldag/js/english.js`, oyun metinleri `public/renk-atlasi-assets/english.js` içindedir. Ortak dil kodu `public/renk-atlasi-assets/language.js` içinde tutulur. Değişikliklerden sonra `node scripts/portfolyo.cjs` ile dağıtım dosyalarını güncelle ve `npm test` çalıştır.
 

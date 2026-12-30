@@ -66,9 +66,22 @@ async function check(browser,width,height) {
   assert.ok(!await page.isVisible('#kit'));
   await tap('nav a[href="#renk-atlasi"]');
   await layout('game links','.puzzle-preview,.atlas-start');
+  await page.waitForFunction(()=>{
+    const cat=document.querySelector('.atlas-start img');
+    return cat.complete && cat.naturalWidth===32 && cat.naturalHeight===32;
+  });
+  const pieces = await page.locator('.fragments i').evaluateAll(async tiles=>{
+    const image = new Image();
+    image.src = getComputedStyle(tiles[0]).backgroundImage.slice(5,-2);
+    await image.decode();
+    return tiles.filter(tile=>tile.offsetWidth>60 && tile.offsetHeight>45 &&
+      getComputedStyle(tile).backgroundImage.includes('kagit-01.webp')).length;
+  });
+  assert.equal(pieces,4);
   await tap('.atlas-start');
   await page.waitForSelector('#home');
   assert.equal(page.url(),'http://studio.test/renk-atlasi/');
+  assert.deepEqual(await page.locator('header a').evaluateAll(links=>links.map(a=>a.id)),['portfolioLink']);
   await layout('game header','.identity button,.headlinks a,#helpTop');
   assert.equal(await page.getAttribute('footer a[href*="github"]','href'),'https://github.com/osmanesad');
   await tap('#portfolioLink');

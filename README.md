@@ -1,6 +1,6 @@
 # Söğürmeli Yokuş ve Ayşegül’ün Renk Atlası
 
-İstanbul’da yağmurlu bir geceyle başlayan, analog fotoğraflar ve kolajlarla devam eden iki tarayıcı oyunu. İki oyun da bağımsız oynanabilir. Aralarında menüden geçiş yapabilirsin.
+İstanbul’da yağmurlu bir geceyle başlayan, analog fotoğraflar ve kolajlarla devam eden iki tarayıcı oyunu. İki oyun da bağımsız oynanabilir. Portfolyo ve Renk Atlası menülerinde yalnızca Renk Atlası sunulur.
 
 ## ayseguldag.com
 
@@ -30,7 +30,7 @@ Renk Atlası’nın çıkış noktası Ayşegül DAĞ’ın analog fotoğraf, bo
    - `npm run serve` veya `python3 -m http.server 8000 --directory public`
 3. Tarayıcıda `http://localhost:8000/renkatlasi.html` adresini aç.
 
-**İki oyun da pakete dahildir.** İlk oyun Söğürmeli Yokuş için `http://localhost:8000/aysegul.html` adresini aç. Hikâyeli ilk oyun, açılış şiiri kaldırılmış ve Renk Atlası bağlantısı eklenmiş son sürümüdür; kaynak dosya aynen korunmuştur. Renk Atlası menüsünden geri dönebilirsin. Ortak hikâye bağını `STORY.md` içinde özetledik.
+**İki oyun da pakete dahildir.** İlk oyun Söğürmeli Yokuş için `http://localhost:8000/aysegul.html` adresini aç. Hikâyeli ilk oyun, açılış şiiri kaldırılmış ve Renk Atlası bağlantısı eklenmiş son sürümüdür; kaynak dosya aynen korunmuştur. Ortak hikâye bağını `STORY.md` içinde özetledik.
 
 ## Yapı
 

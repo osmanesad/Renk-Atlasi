@@ -1,6 +1,6 @@
 ayseguldag.com için portfolyo ve iki oyun
 
-Mevcut sitenin yedeğini al. ayseguldag-rev24-cpanel.zip içeriğini alan adının belge köküne aç. index.html doğrudan kökte olmalı. GitHub üzerinden kurulum için ayseguldag/ klasörünün içindekileri aynı konuma kopyala. Ayrıntılar PORTFOLYO.md dosyasındadır.
+Mevcut sitenin yedeğini al. ayseguldag-rev242-cpanel.zip içeriğini alan adının belge köküne aç. index.html doğrudan kökte olmalı. GitHub üzerinden kurulum için ayseguldag/ klasörünün içindekileri aynı konuma kopyala. Ayrıntılar PORTFOLYO.md dosyasındadır.
 
 Yalnızca bağımsız oyun kurulumu için eski notlar
 
