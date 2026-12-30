@@ -3,27 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="image" href="onizleme/isim.webp" media="(max-width: 680px)" fetchpriority="high">
   <title>Ayşegül Dağ — Tuval, analog fotoğraf ve kolaj</title>
   <meta name="description" content="Ayşegül Dağ’ın tuval çalışmalarını ve analog fotoğraf kolajlarını inceleyin. Sanatçının kullandığı malzemeleri keşfedin ve Ayşegül’e ulaşın.">
+  <!-- seo -->
+  <link rel="canonical" href="https://ayseguldag.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://ayseguldag.com/">
+  <meta property="og:title" content="Ayşegül Dağ — Tuval, analog fotoğraf ve kolaj">
+  <meta property="og:description" content="Ayşegül Dağ’ın tuval çalışmalarını ve analog fotoğraf kolajlarını inceleyin. Sanatçının kullandığı malzemeleri keşfedin ve Ayşegül’e ulaşın.">
+  <meta property="og:image" content="https://ayseguldag.com/paylasim/kagit-17.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mavi ve gri fırça izleriyle birbirine bağlanan iki deniz fotoğrafı.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://ayseguldag.com/#aysegul","name":"Ayşegül Dağ","url":"https://ayseguldag.com/","sameAs":["https://www.instagram.com/lulashel/"]}</script>
+  <!-- /seo -->
   <link rel="icon" href="malzeme/gul-pembe.webp">
   <link rel="stylesheet" href="css/sayfa.css">
   <link rel="stylesheet" href="css/kagit.css">
   <link rel="stylesheet" href="css/atolye.css">
   <script defer src="eserler/katalog.js"></script>
+  <script defer src="js/model.js"></script>
   <script defer src="js/galeri.js"></script>
   <script defer src="js/atolye.js"></script>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <path id="arrow" d="M3 12Q10 11 21 12M13 4L21 12L13 20"/>
-    <path id="star" d="M33 4L26 64M3 28L60 36M11 8L50 55M6 50L56 12"/>
-    <path id="loop" d="M8 32C28 5 181 -1 192 22S36 56 12 39S99 2 151 9"/>
-  </defs>
-</svg>
 <header>
   <a class="brand" href="#bas" aria-label="Ayşegül Dağ">
-    <svg viewBox="0 0 64 68" aria-hidden="true"><use href="#star"/></svg><span>Ayşegül Dağ</span>
+    <span>Ayşegül Dağ</span>
   </a>
   <nav aria-label="Ana menü">
     <a href="#calismalar">Eserler</a><a href="#aysegul">Hakkımda</a><a href="#iletisim">İletişim</a>
@@ -36,65 +46,112 @@
 <main>
   <section id="bas" aria-label="Eser seçkisi">
     <div class="desk">
-      <button class="paper one" data-work="kagit-39" aria-label="Kâğıt 39">
-        <img src="eserler/kagit/kagit-39.webp" alt="Çiçek ve masa fotoğraflarına karışan sarı boya">
+      <button class="paper one" data-work="kagit-17" aria-label="Kâğıt 17">
+        <img src="eserler/kagit/kagit-17.webp" srcset="onizleme/kucuk/kagit-17.webp 380w, eserler/kagit/kagit-17.webp 700w" sizes="(max-width:680px) 33vw, 23vw" width="700" height="940" alt="Mavi ve griye karışan iki deniz fotoğrafı">
       </button>
       <button class="paper two" data-work="tuval-01" data-view="1" aria-label="Tuval 01, detay">
         <img src="eserler/tuval/tuval-01-1.webp" srcset="onizleme/tuval-01-1.webp 540w, eserler/tuval/tuval-01-1.webp 2000w" sizes="(max-width:680px) 40vw, 27vw" width="2000" height="1333" style="height:auto" alt="Pembe, sarı ve mor boyanın kabarık katmanları">
       </button>
-      <button class="paper three" data-work="kagit-17" aria-label="Kâğıt 17">
-        <img src="eserler/kagit/kagit-17.webp" alt="Mavi ve griye karışan iki deniz fotoğrafı">
+      <button class="paper three" data-work="kagit-36" aria-label="Kâğıt 36">
+        <img src="eserler/kagit/kagit-36.webp" srcset="onizleme/kucuk/kagit-36.webp 380w, eserler/kagit/kagit-36.webp 700w" sizes="(max-width:680px) 33vw, 23vw" width="700" height="940" alt="Gümüş yüzey içinde çamaşır makinesi ve pencere fotoğrafları">
       </button>
-      <button class="paper four" data-work="kagit-29" aria-label="Kâğıt 29">
-        <img src="eserler/kagit/kagit-29.webp" alt="Bir sokağı çevreleyen yeşil ve sarı dokular">
-      </button>
-      <img class="piece flower" src="malzeme/gul.webp" alt="">
       <div class="signature">
-        <svg class="piece rays" viewBox="0 0 70 64" aria-hidden="true"><path d="M5 39L32 49M21 8L42 34M56 3L58 29"/></svg>
-        <img class="piece stroke" src="malzeme/firca.webp" alt="">
-        <h1><img src="malzeme/isim.webp" fetchpriority="high" alt="Ayşegül Dağ"></h1>
+        <img class="piece stroke" src="onizleme/firca.webp" alt="">
+        <h1><img src="malzeme/isim.webp" width="1240" height="827" srcset="onizleme/isim.webp 640w, malzeme/isim.webp 1240w" sizes="(max-width:680px) 77vw, 40vw" fetchpriority="high" alt="Ayşegül Dağ"></h1>
         <p>Tuval <i></i> Analog fotoğraf <i></i> Kolaj</p>
       </div>
     </div>
-    <a class="down" href="#calismalar">Eserleri gör <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="down" href="#calismalar">Eserleri gör
+      <svg viewBox="0 0 168 48" aria-hidden="true"><path d="M5 39 Q55 33 117 37 Q77 37 35 41 M143 6 Q147 23 145 39 M133 28 L145 40 L157 26"/></svg></a>
   </section>
 
   <section id="calismalar">
     <div class="edge" aria-hidden="true"></div>
     <h2>Eserler</h2>
     <div id="filters" role="group" aria-label="Eser türü">
-      <button aria-pressed="true" data-filter="">Tümü <span>47</span></button>
-      <button aria-pressed="false" data-filter="tuval">Tuval <span>5</span></button>
-      <button aria-pressed="false" data-filter="kagit">Kâğıt <span>42</span></button>
+      <button aria-pressed="true" data-filter="">Tümü <span></span></button>
+      <button aria-pressed="false" data-filter="tuval">Tuval <span></span></button>
+      <button aria-pressed="false" data-filter="kagit">Kâğıt <span></span></button>
     </div>
     <div id="collection"></div>
+    <noscript><!-- archive -->
+    <a href="eser/tuval-02.html">Tuval 02</a>
+    <a href="eser/kagit-29.html">Kâğıt 29</a>
+    <a href="eser/kagit-11.html">Kâğıt 11</a>
+    <a href="eser/kagit-39.html">Kâğıt 39</a>
+    <a href="eser/tuval-03.html">Tuval 03</a>
+    <a href="eser/kagit-32.html">Kâğıt 32</a>
+    <a href="eser/tuval-01.html">Tuval 01</a>
+    <a href="eser/tuval-04.html">Tuval 04</a>
+    <a href="eser/tuval-05.html">Tuval 05</a>
+    <a href="eser/kagit-01.html">Kâğıt 01</a>
+    <a href="eser/kagit-02.html">Kâğıt 02</a>
+    <a href="eser/kagit-03.html">Kâğıt 03</a>
+    <a href="eser/kagit-04.html">Kâğıt 04</a>
+    <a href="eser/kagit-05.html">Kâğıt 05</a>
+    <a href="eser/kagit-06.html">Kâğıt 06</a>
+    <a href="eser/kagit-07.html">Kâğıt 07</a>
+    <a href="eser/kagit-08.html">Kâğıt 08</a>
+    <a href="eser/kagit-09.html">Kâğıt 09</a>
+    <a href="eser/kagit-10.html">Kâğıt 10</a>
+    <a href="eser/kagit-12.html">Kâğıt 12</a>
+    <a href="eser/kagit-13.html">Kâğıt 13</a>
+    <a href="eser/kagit-14.html">Kâğıt 14</a>
+    <a href="eser/kagit-15.html">Kâğıt 15</a>
+    <a href="eser/kagit-16.html">Kâğıt 16</a>
+    <a href="eser/kagit-17.html">Kâğıt 17</a>
+    <a href="eser/kagit-18.html">Kâğıt 18</a>
+    <a href="eser/kagit-19.html">Kâğıt 19</a>
+    <a href="eser/kagit-20.html">Kâğıt 20</a>
+    <a href="eser/kagit-21.html">Kâğıt 21</a>
+    <a href="eser/kagit-22.html">Kâğıt 22</a>
+    <a href="eser/kagit-23.html">Kâğıt 23</a>
+    <a href="eser/kagit-24.html">Kâğıt 24</a>
+    <a href="eser/kagit-25.html">Kâğıt 25</a>
+    <a href="eser/kagit-26.html">Kâğıt 26</a>
+    <a href="eser/kagit-27.html">Kâğıt 27</a>
+    <a href="eser/kagit-28.html">Kâğıt 28</a>
+    <a href="eser/kagit-30.html">Kâğıt 30</a>
+    <a href="eser/kagit-31.html">Kâğıt 31</a>
+    <a href="eser/kagit-33.html">Kâğıt 33</a>
+    <a href="eser/kagit-34.html">Kâğıt 34</a>
+    <a href="eser/kagit-35.html">Kâğıt 35</a>
+    <a href="eser/kagit-36.html">Kâğıt 36</a>
+    <a href="eser/kagit-37.html">Kâğıt 37</a>
+    <a href="eser/kagit-38.html">Kâğıt 38</a>
+    <a href="eser/kagit-40.html">Kâğıt 40</a>
+    <a href="eser/kagit-41.html">Kâğıt 41</a>
+    <a href="eser/kagit-42.html">Kâğıt 42</a>
+    <!-- /archive --></noscript>
     <div id="pages" role="group" aria-label="Galeri sayfaları">
       <button id="earlier">← Önceki</button>
       <span id="range" role="status"></span>
       <button id="later">Sonraki →</button>
     </div>
-    <button id="try" aria-controls="kit" aria-expanded="false"><img src="malzeme/boya-0.webp" alt="">Sayfayı boya</button>
+    <button id="try" aria-controls="kit" aria-expanded="false"><img src="malzeme/boya-0.webp" width="132" height="146" alt="">Bir iz bırak</button>
+    <p class="privacy">İzlerin yalnızca senin ekranında kalır. Sayfayı yenileyince silinir.</p>
   </section>
 
   <section id="aysegul">
     <span class="edge" aria-hidden="true"></span>
-    <div class="portrait">
-      <button class="paper" data-work="tuval-02" data-view="5" aria-label="Tuval 02, mekân fotoğrafı"><img loading="lazy" src="eserler/tuval/tuval-02-5.webp" srcset="onizleme/tuval-02-5.webp 540w, eserler/tuval/tuval-02-5.webp 1333w" sizes="(max-width:680px) 43vw, 22vw" alt="Çiçeklerin arkasında pembe tuval"></button>
-      <button class="paper" data-work="tuval-03" data-view="1" aria-label="Tuval 03, detay"><img loading="lazy" src="eserler/tuval/tuval-03-1.webp" srcset="onizleme/tuval-03-1.webp 540w, eserler/tuval/tuval-03-1.webp 1333w" sizes="(max-width:680px) 32vw, 16vw" alt="Gri boya üzerinde renkli çizgiler"></button>
+    <div class="portrait" id="photos">
+      <button class="paper" data-work="tuval-02" data-view="5" aria-label="Tuval 02, mekân fotoğrafı"><img loading="lazy" width="1333" height="2000" src="eserler/tuval/tuval-02-5.webp" srcset="onizleme/tuval-02-5.webp 540w, eserler/tuval/tuval-02-5.webp 1333w" sizes="(max-width:680px) 43vw, 22vw" alt="Çiçeklerin arkasında pembe tuval"></button>
+      <button class="paper" data-work="tuval-03" data-view="1" aria-label="Tuval 03, detay"><img loading="lazy" width="1333" height="2000" src="eserler/tuval/tuval-03-1.webp" srcset="onizleme/tuval-03-1.webp 540w, eserler/tuval/tuval-03-1.webp 1333w" sizes="(max-width:680px) 32vw, 16vw" alt="Gri boya üzerinde renkli çizgiler"></button>
     </div>
     <div>
       <h2>Merhaba, ben Ayşegül.</h2>
       <p>İstanbul’da yaşıyorum. Tuval üzerine resimler yapıyor, çektiğim analog fotoğraflarla kolajlar oluşturuyorum.</p>
       <p>Bazen bir fotoğraftaki rengi kâğıdın üzerinde devam ettiriyorum. Boyayı parmaklarımla yayıyorum. Fotoğrafın kenarına bir yaprak, biraz kum ya da bir ruj izi ekliyorum.</p>
+      <img hidden id="handwriting" alt="">
       <a class="write" href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">Bana yaz ↗</a>
     </div>
   </section>
   <section id="iletisim">
     <div class="edge" aria-hidden="true"></div>
-    <img class="piece" src="malzeme/gul.webp" alt="" loading="lazy">
     <h2>İletişim</h2>
     <p>Eserlerim veya birlikte çalışmak için bana Instagram’dan yazabilirsin.</p>
-    <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">@lulashel <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">@lulashel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12Q10 11 21 12M13 4L21 12L13 20"/></svg></a>
+    <a id="email" hidden></a>
   </section>
 </main>
 <footer>
@@ -105,20 +162,25 @@
 
 <dialog id="viewer" aria-labelledby="caption">
   <div class="bar">
-    <button id="prev" aria-label="Önceki eser"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+    <button id="prev" aria-label="Önceki eser"><svg viewBox="0 0 24 24"><path d="M3 12Q10 11 21 12M13 4L21 12L13 20"/></svg></button>
     <div aria-live="polite"><h2 id="caption"></h2><span id="position"></span></div>
-    <button id="next" aria-label="Sonraki eser"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+    <button id="next" aria-label="Sonraki eser"><svg viewBox="0 0 24 24"><path d="M3 12Q10 11 21 12M13 4L21 12L13 20"/></svg></button>
     <button id="close" aria-label="Kapat" autofocus>×</button>
   </div>
   <div id="frame"><button id="zoom" aria-pressed="false" aria-label="Yakınlaştır" aria-describedby="large"><img alt="" id="large"></button></div>
   <div id="views" role="group" aria-label="Diğer açılar"></div>
-  <select id="angle" aria-label="Eserin farklı açıları"></select>
-  <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">Bu eser için Ayşegül’e yaz ↗</a>
+  <div id="metadata" hidden></div>
+  <div class="links">
+    <button id="copy">Bağlantıyı kopyala</button>
+    <a href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer">Ayşegül’e yaz ↗</a>
+  </div>
+  <div id="shareStatus" role="status"></div>
+  <input id="manual" readonly hidden aria-label="Eser bağlantısı">
 </dialog>
 
 <canvas id="layer" tabindex="-1" aria-label="Boyama alanı. Oklarla gezin, boşluk tuşuyla iz bırakın."></canvas>
 <div id="kit" role="region" aria-label="Atölye" hidden>
-  <button id="reopen" aria-label="Boyaları aç"><img loading="lazy" src="malzeme/boya-0.webp" alt=""></button>
+  <button id="reopen" aria-label="Boyaları aç"><img loading="lazy" src="malzeme/boya-0.webp" width="132" height="146" alt=""></button>
   <div id="tray">
     <div id="tools" hidden>
       <p>Ne ile iz bırakmak istersin?</p>

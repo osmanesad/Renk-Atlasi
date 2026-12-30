@@ -9,11 +9,6 @@ main{overflow:clip}
   background-size:104% 100%;
   background-repeat:no-repeat;
 }
-#iletisim::before{
-  content:"";position:absolute;pointer-events:none;aspect-ratio:1;
-  background:var(--trace) center / contain no-repeat;
-}
-.brand svg{color:#222476}
 
 #calismalar{--sheet:#d5e0df}
 #aysegul{--sheet:#ecc3c4}
@@ -46,10 +41,6 @@ main{overflow:clip}
   aspect-ratio:2.9;transform:rotate(24deg);pointer-events:none;
   background:url(../malzeme/bant.webp) 50% 54% / 100% auto no-repeat;
 }
-#iletisim::before{
-  --trace:url(../malzeme/guaj.webp);width:clamp(120px,25vw,420px);
-  bottom:-4%;right:-6%;transform:rotate(-8deg)
-}
 #iletisim a:after{background:#ffafce}
 :is(#iletisim,footer) a:hover{color:#ffdc58}
 :is(#iletisim,footer) a:focus-visible{outline-color:#ffdc58}
@@ -59,8 +50,4 @@ main{overflow:clip}
     --corner:linear-gradient(to top right,#409f90 14%,transparent 19%);
     background-size:100% 100%;
   }
-}
-@media(max-width:680px){
-  #iletisim::before{width:37%;bottom:-4%}
-  #iletisim .piece{left:8%;top:6%}
 }

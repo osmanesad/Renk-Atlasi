@@ -56,3 +56,39 @@ for (const name of ['dal','bant','gul','gul-pembe','gul-beyaz','ruj','sonil','do
   assert.ok(fs.existsSync(path.join(site,'malzeme',name+'.webp')),name);
 }
 console.log('PASS: 47 eser, 73 özgün görsel, detay eşleşmeleri ve portfolyo dosyaları');
+
+const model = vm.runInNewContext(read('eserler/katalog.js')+'\n'+read('js/model.js')+'\nportfolio');
+assert.equal(model.title({id:'kagit-100'}),'Kâğıt 100');
+assert.equal(model.title({id:'tuval-101',title:{tr:'Örnek'}}),'Örnek');
+assert.equal(model.slug({slug:'İĞDE ÇİÇEĞİ ŞÜKRÜ ı'}),'igde-cicegi-sukru-i');
+assert.equal(model.fields({}).length,0);
+assert.equal(model.fields({year:2020,technique:'a',materials:['a','b'],dimensions:'c',series:'d',artistNote:{tr:'e'}}).length,6);
+const base = 'https://ayseguldag.com/';
+const sitemap = read('sitemap.xml');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,works.length+1);
+assert.ok(read('robots.txt').includes(base+'sitemap.xml'));
+const jsonld = page=>JSON.parse(page.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
+assert.equal(jsonld(html)['@type'],'Person');
+assert.ok(html.includes('rel="canonical" href="'+base+'"'));
+assert.equal(new Set(works.map(model.slug)).size,works.length);
+for (const work of works) {
+  const route = model.path(work);
+  const detail = read(route);
+  assert.ok(html.includes('href="'+route+'"'));
+  assert.ok(sitemap.includes('<loc>'+base+route+'</loc>'));
+  assert.ok(detail.includes('rel="canonical" href="'+base+route+'"'));
+  assert.ok(detail.includes('property="og:url" content="'+base+route+'"'));
+  const share = 'paylasim/'+model.slug(work)+'.jpg';
+  assert.ok(detail.includes('property="og:image" content="'+base+share+'"'));
+  const data = jsonld(detail);
+  assert.equal(data['@type'],'VisualArtwork');
+  assert.equal(data.creator.name,'Ayşegül Dağ');
+  assert.equal(data.name,model.title(work));
+  assert.equal(data.image[0],base+work.views[0].src);
+  assert.ok(detail.includes('<h1>'+model.title(work)+'</h1>'));
+  for(const view of work.views) assert.ok(detail.includes('src="../'+view.src+'"'));
+  for(const asset of [share,work.small,...work.views.map(v=>v.thumb)].filter(Boolean)) {
+    assert.ok(fs.statSync(path.join(site,asset)).size>0,asset);
+  }
+}
+console.log('PASS: static detail pages, Unicode slugs, 100+ IDs, metadata, sitemap, thumbnails and social images');

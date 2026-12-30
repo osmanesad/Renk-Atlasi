@@ -1,72 +1,120 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const title = work => (work.id.startsWith('tuval') ? 'Tuval ' : 'Kâğıt ') + work.id.slice(-2);
-  const header = document.querySelector('header');
-  const links = [...header.querySelectorAll('nav a')];
-  const updateHeader = () => {
-    header.classList.toggle('pinned',scrollY>18);
-    const current = links.findLast(link=>document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.45);
-    for (const link of links) {
-      if (link===current) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  };
-  window.addEventListener('scroll',updateHeader,{passive:true});
-  updateHeader();
-  const featured = [0,21,1,43,33,2,9,38,3,44,4].map(i => eserler[i]);
-  const all = [...new Set([...featured,...eserler])];
-  const pageSize = 6;
-  let group = all, start = 0, sequence, index;
+  const {artist,local,title,all,filter,fields,path,byId} = portfolio;
+  const direct = document.body.dataset.detail;
+  const base = document.createElement('base');
+  base.href = new URL(direct?'../':'./',location.href);
+  document.head.prepend(base);
+  const home = base.href;
+  if (!direct) {
+    // Anchor links retain the actual entry URL, including index.html on local servers.
+    base.href = location.href.split('#')[0];
+  }
   const dialog = $('viewer');
-
-  function renderPage(offset, navigate=false) {
-    start = offset;
-    const spread = document.createElement('div');
-    spread.className = 'spread';
-    const batch = group.slice(start,start+pageSize);
-    for (const work of batch) {
-      const button = document.createElement('button');
-      const label = document.createElement('span');
-      const image = new Image();
-      const {src,w,h} = work.views[0];
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      if (work.id.startsWith('tuval')) {
-        image.sizes = '(max-width:680px) 44vw, 26vw';
-        image.srcset = 'onizleme/'+work.id+'.webp 540w, '+src+' '+w+'w';
-      }
-      image.src = src;
-      image.alt = work.alt;
-      image.style.aspectRatio = w+'/'+h;
-      button.className = 'paper';
-      button.dataset.work = work.id;
-      label.textContent = title(work);
-      button.append(image,label);
-      spread.append(button);
-    }
-    $('collection').replaceChildren(spread);
-    $('earlier').disabled = start===0;
-    $('later').disabled = start+batch.length===group.length;
-    $('range').textContent = (start+1)+'–'+(start+batch.length)+' / '+group.length;
-    $('pages').hidden = group.length<=pageSize;
-    if (navigate) {
-      spread.firstChild.focus({preventScroll:true});
-      $('calismalar').scrollIntoView({behavior:'instant'});
-    }
-  }
-  $('earlier').onclick = ()=>renderPage(start-pageSize,true);
-  $('later').onclick = ()=>renderPage(start+pageSize,true);
+  let group = all, start = 0, sequence = all, index, origin, opener;
+  const pageSize = 6;
   const filters = document.querySelectorAll('[data-filter]');
-  for (const button of filters) {
-    button.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 53" preserveAspectRatio="none" aria-hidden="true"><use href="#loop"/></svg>');
-    button.onclick = () => {
-      filters.forEach(b=>b.setAttribute('aria-pressed',b===button));
-      const type = button.dataset.filter;
-      group = type ? eserler.filter(work=>work.id.startsWith(type)) : all;
-      renderPage(0);
+  let type = '';
+  let renderPage;
+
+  if (!direct) {
+    for (const [key,slot] of [['portrait',0],['studio',1]]) {
+      if (!artist[key]?.src) continue;
+      const image = new Image();
+      image.src = artist[key].src;
+      image.alt = artist[key].alt || '';
+      image.loading = 'lazy';
+      image.className = 'paper';
+      $('photos').children[slot].replaceWith(image);
+    }
+    if (artist.handwriting?.src) {
+      Object.assign($('handwriting'),artist.handwriting,{hidden:false});
+    }
+    if (artist.email) {
+      Object.assign($('email'),{href:'mailto:'+artist.email,textContent:artist.email,hidden:false});
+    }
+    const header = document.querySelector('header');
+    const links = [...header.querySelectorAll('nav a')];
+    const updateHeader = () => {
+      header.classList.toggle('pinned',scrollY>18);
+      const atEnd = scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+      const current = atEnd ? links.at(-1) : links.findLast(link=>document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.45);
+      for (const link of links) {
+        if (link===current) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
     };
+    window.addEventListener('scroll',updateHeader,{passive:true});
+    updateHeader();
+    renderPage = function(offset, navigate=false) {
+      start = offset;
+      const spread = document.createElement('div');
+      spread.className = 'spread';
+      const batch = group.slice(start,start+pageSize);
+      for (const work of batch) {
+        const button = document.createElement('a');
+        button.href = path(work);
+        const label = document.createElement('span');
+        const image = new Image();
+        const {src,w,h} = work.views[0];
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.sizes = '(max-width:680px) '+([0,3].includes(spread.childElementCount)?'76':'43')+'vw, 28vw';
+        image.srcset = [work.small && work.small+' 380w',work.preview && work.preview+' 540w',src+' '+w+'w'].filter(Boolean).join(', ');
+        image.fetchPriority = 'low';
+        image.src = src;
+        image.alt = local(work.alt)||title(work);
+        image.style.aspectRatio = w+'/'+h;
+        button.className = 'paper';
+        button.dataset.work = work.id;
+        label.textContent = title(work);
+        button.append(image,label);
+        spread.append(button);
+      }
+      $('collection').replaceChildren(spread);
+      $('earlier').disabled = start===0;
+      $('later').disabled = start+batch.length===group.length;
+      $('range').textContent = (start+1)+'–'+(start+batch.length)+' / '+group.length;
+      $('pages').hidden = group.length<=pageSize;
+      if (navigate) {
+        spread.firstChild?.focus({preventScroll:true});
+        $('calismalar').scrollIntoView({behavior:'instant'});
+      }
+    };
+    $('earlier').onclick = ()=>renderPage(start-pageSize,true);
+    $('later').onclick = ()=>renderPage(start+pageSize,true);
+    for (const button of filters) {
+      button.querySelector('span').textContent = filter(button.dataset.filter).length;
+      button.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 53" preserveAspectRatio="none" aria-hidden="true"><path d="M8 32C28 5 181 -1 192 22S36 56 12 39S99 2 151 9"/></svg>');
+      button.onclick = () => {
+        filters.forEach(b=>b.setAttribute('aria-pressed',b===button));
+        type = button.dataset.filter;
+        group = filter(type);
+        renderPage(0);
+      };
+    }
+    renderPage(0);
+    const focus = new URL(location.href).searchParams.get('eser');
+    if (byId.has(focus)) {
+      const requested = new URL(location.href).searchParams.get('filtre');
+      if (requested && filter(requested).includes(byId.get(focus))) {
+        [...filters].find(b=>b.dataset.filter===requested)?.click();
+      }
+      window.addEventListener('load',()=>requestAnimationFrame(()=>locate(byId.get(focus))),{once:true});
+      base.href = home;
+      history.replaceState(null,'',home+'#calismalar');
+    }
   }
-  renderPage(0);
+
+  function locate(work) {
+    const pos = group.indexOf(work);
+    if (pos<0) return;
+    const offset = Math.floor(pos/pageSize)*pageSize;
+    if (start!==offset) renderPage(offset);
+    const target = [...$('collection').querySelectorAll('[data-work]')].find(el=>el.dataset.work===work.id);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center',behavior:'instant'});
+  }
 
   function zoom(on, x=.5, y=.5) {
     const frame = $('frame');
@@ -82,51 +130,117 @@
       e.detail ? (e.clientY-rect.top)/rect.height : .5);
   };
 
-  function browse(step, view=0) {
+  function browse(step,view=0) {
     index = (index+step+sequence.length)%sequence.length;
     const work = sequence[index];
     const bar = $('views');
-    const angle = $('angle');
+    $('caption').textContent = title(work);
+    $('position').textContent = (index+1)+' / '+sequence.length;
+    $('shareStatus').textContent = '';
+    $('manual').hidden = true;
+    const info = fields(work);
+    $('metadata').hidden = !info.length;
+    $('metadata').replaceChildren(...info.map(([key,value])=>{
+      const p = document.createElement('p');
+      p.textContent = key+' · '+value;
+      return p;
+    }));
+    const state = {work:work.id,origin,type};
+    history.replaceState(state,'',new URL(path(work),home));
+    document.title = title(work)+' — Ayşegül Dağ';
     function show(i) {
       zoom(false);
       const photo = work.views[i];
-      $('caption').textContent = title(work);
-      $('position').textContent = (index+1)+' / '+sequence.length;
       $('large').src = photo.src;
-      $('large').alt = (photo.label ? photo.label+' · ' : '')+work.alt;
-      angle.selectedIndex = i;
+      $('large').alt = (photo.label ? photo.label+' · ' : '')+(local(work.alt)||title(work));
       Array.from(bar.children).forEach((button,j)=>button.setAttribute('aria-pressed',j===i));
+      bar.children[i]?.scrollIntoView({inline:'nearest',block:'nearest',behavior:'instant'});
     }
     bar.replaceChildren();
-    angle.replaceChildren();
-    angle.hidden = bar.hidden = work.views.length===1;
-    angle.onchange = ()=>show(angle.selectedIndex);
-    if (work.views.length>1) work.views.forEach((photo,i)=>{
+    bar.hidden = work.views.length===1;
+    if (!bar.hidden) work.views.forEach((photo,i)=>{
       const button = document.createElement('button');
-      button.textContent = photo.label;
+      const image = new Image();
+      image.src = photo.thumb||photo.src;
+      image.alt = '';
+      button.append(image,photo.label || String(i+1));
       button.onclick = ()=>show(i);
       bar.append(button);
-      angle.add(new Option(photo.label+' ('+(i+1)+' / '+work.views.length+')'));
     });
     show(view);
   }
 
-  document.addEventListener('click', e=>{
-    const button = e.target.closest('[data-work]');
-    if (!button) return;
-    sequence = button.closest('#collection') ? group : all;
-    index = sequence.findIndex(work=>work.id===button.dataset.work);
-    browse(0,Number(button.dataset.view||0));
+  const originalTitle = document.title;
+  function open(id,source,view=0) {
+    origin = source;
+    sequence = source==='collection' ? group : all;
+    index = sequence.indexOf(byId.get(id));
     dialog.showModal();
-  });
+    browse(0,view);
+  }
+  function restore() {
+    if (!dialog.open) return;
+    dialog.close();
+    document.title = originalTitle;
+    if (origin==='collection') {
+      const work = sequence[index];
+      // Browser history may restore scroll after popstate. Recenter on the next frame.
+      requestAnimationFrame(()=>{if (!dialog.open) locate(work)});
+    }
+    else opener?.focus({preventScroll:true});
+  }
+  function close() {
+    if (direct) {
+      const url = new URL(home);
+      url.searchParams.set('eser',sequence[index].id);
+      if (type) url.searchParams.set('filtre',type);
+      location.replace(url);
+    } else {
+      history.back();
+    }
+  }
+  if (direct) {
+    type = history.state?.type||'';
+    group = filter(type);
+    open(direct,history.state?.origin||'');
+  } else {
+    document.addEventListener('click', e=>{
+      const button = e.target.closest('[data-work]');
+      if (!button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = button;
+      history.pushState(null,'',location.href);
+      open(button.dataset.work,button.closest('#collection')?'collection':'cover',Number(button.dataset.view||0));
+    });
+    window.addEventListener('popstate',e=>{
+      if (e.state?.work) open(e.state.work,e.state.origin);
+      else restore();
+    });
+  }
+  $('copy').onclick = async()=>{
+    const url = new URL(path(sequence[index]),home).href;
+    const manual = $('manual');
+    try {
+      await navigator.clipboard.writeText(url);
+      $('shareStatus').textContent = 'Bağlantı kopyalandı.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      $('shareStatus').textContent = 'Bağlantıyı seçip kopyalayabilirsin.';
+    }
+  };
+  dialog.oncancel = e=>{e.preventDefault();close()};
   $('prev').onclick = ()=>browse(-1);
   $('next').onclick = ()=>browse(1);
-  $('close').onclick = ()=>dialog.close();
+  $('close').onclick = close;
   let swipe;
   $('frame').addEventListener('touchstart',e=>{
     swipe = e.touches.length===1 && $('zoom').getAttribute('aria-pressed')!=='true' ? e.touches[0] : null;
   },{passive:true});
   $('frame').addEventListener('touchmove',e=>{
+    if (e.touches.length!==1) swipe = null;
     if (!swipe || !e.cancelable) return;
     const dx = Math.abs(e.touches[0].clientX-swipe.clientX);
     const dy = Math.abs(e.touches[0].clientY-swipe.clientY);
@@ -142,8 +256,10 @@
       browse(dx<0 ? 1 : -1);
     }
   },{passive:false});
+  $('frame').addEventListener('touchcancel',()=>{swipe=null});
   dialog.addEventListener('keydown', e=>{
     if ($('zoom').getAttribute('aria-pressed')==='true') return;
+    if (e.target===$('manual')) return;
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
       e.preventDefault();
       browse(e.key==='ArrowLeft'?-1:1);

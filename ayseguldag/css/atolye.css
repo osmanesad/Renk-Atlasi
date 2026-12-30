@@ -15,7 +15,7 @@
 #colors button:hover{transform:translateY(-4px) rotate(8deg)}
 #colors [aria-pressed=true]:after{content:"";position:absolute;inset:0 -2px;border:2px solid;border-radius:47% 56% 55% 42%;transform:rotate(-25deg)}
 #colors img{pointer-events:none}
-#options{border-left:1px solid #bdb6a9;margin-left:16px;padding-left:18px;display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:-.03em;min-height:38px}
+#options{border-left:1px solid #bdb6a9;margin-left:16px;padding-left:18px;display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:-.03em;min-height:44px}
 #options span{font:700 34px/1 var(--hand)}
 #tools{position:absolute;bottom:calc(100% + 7px);width:100%;flex-direction:column;max-height:min(60svh,calc(100dvh - 200px - env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;justify-content:flex-start;padding:15px}
 #tools p,#status{font:600 22px/1.15 var(--hand);text-align:center}
@@ -24,7 +24,7 @@
 #materials canvas{display:block;width:55px;height:44px;margin:0 auto 3px;pointer-events:none}
 #materials [aria-pressed=true],#materials button:hover{border-color:var(--pink);border-radius:44% 50% 46% 42%}
 #actions,#mode{gap:10px;padding:0 10px;font-size:15px;background:#fffdf7;display:flex;align-items:center;justify-content:space-between}
-#actions button,#mode button{min-height:44px;padding:0 10px;font-weight:bold}
+#actions button,#mode button{min-width:44px;min-height:44px;padding:0 10px;font-weight:bold}
 #actions{box-shadow:0 6px 12px #47210515;position:relative}
 #mode [aria-pressed=true]{background:#ffe3ed;color:#7e0b42;border-radius:10px}
 #mode div{display:none}
@@ -52,19 +52,38 @@
   #kit.compact{right:5px}
   #kit.compact #reopen{width:48px}
   #kit{bottom:max(7.4svh,48px)}
-  #colors button{width:clamp(32px,calc((96vw - 112px)/6),46px);min-height:44px}
+  #colors button{width:clamp(40px,calc((96vw - 70px)/6),46px);min-height:44px}
   #colors{gap:0}
   #options{padding-left:5px;margin-left:3px;font-size:13px;gap:3px;min-height:44px}
-  #options span{font-size:23px}
+  #options b{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #options span{font-size:28px;min-width:40px}
+  #options{min-width:44px;justify-content:center}
+  #options[aria-expanded=false] span{font-size:0}
+  #options[aria-expanded=false] span:after{content:'Araçlar';font:700 12px Arial}
+  .painting #status{clip-path:inset(50%);width:1px;height:1px}
+  #tools{max-height:40svh}
+  #tools p{font-size:18px}
+  #materials{margin-top:4px}
+  #mode{float:left;padding:0 3px}
+  #selected{display:none}
+  .painting #mode div{display:flex}
+  #mode button,#actions button{min-width:44px;padding:0 5px;font-size:13px}
+  #actions{box-shadow:none}
+  .painting #actions{gap:0;justify-content:space-evenly;padding:0 2px}
+  #kit:not(.compact){min-width:min(360px,96vw);background:#fffdf7}
+  #kit:not(.compact) #tray{filter:none}
+  #kit:not(.compact) #mode{position:relative;bottom:auto;left:0}
+  .painting #actions:has(#undo:not(:disabled)){flex-wrap:wrap}
+
   .strip{padding:4px 6px}
   #actions,#mode{gap:4px;font-size:14px;padding:0 8px}
   #status:not(:empty){font-size:18px}
   #selected{font-size:20px}
   #tools{padding:12px 5px}
   #materials button{font-size:13px;padding:4px 0}
-  #materials canvas{height:38px;width:47px}
+  #materials canvas{height:28px;width:40px}
 }
 @media(max-width:370px){
-  #colors button{width:calc((96vw - 112px)/6)}
+  #colors button{width:calc((96vw - 66px)/6)}
   #actions{gap:0}
 }

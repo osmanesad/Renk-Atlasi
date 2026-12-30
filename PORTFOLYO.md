@@ -1,18 +1,26 @@
-# Ayşegül Dağ portfolyosu
+# Ayşegül Dağ portfolyosu · Revizyon 2.0
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-guncel-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
+`ayseguldag-rev2-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
 
 ## Portfolyo
 
-Eserler bölümünde altışar çalışma gösterilir. Filtreler 5 tuval ile 42 kâğıt çalışmasını ayrı incelemeye imkân verir. Görüntüleyicide sağ ve sol oklarla ya da telefonda yana kaydırarak geçiş yapılır. Tuvalin farklı açıları telefonda açılır menüden seçilir. Her eserin görsel betimlemesi katalogdaki `alt` alanında bulunur. Instagram bağlantıları Ayşegül’ün mevcut @lulashel profiline gider.
+Eserler bölümünde altışar çalışma gösterilir. Filtreler 5 tuval ile 42 kâğıt çalışmasını ayrı incelemeye imkân verir. Görüntüleyicide sağ ve sol oklarla ya da telefonda yana kaydırarak geçiş yapılır. Tuvalin farklı açıları, yatay kaydırılabilen küçük görsellerden seçilir. Görüntüleyiciyi kapatınca veya tarayıcıda geri gidince galeride son bakılan eser odaklanır ve etkin filtre korunur. Her eserin görsel betimlemesi katalogdaki `alt` alanında bulunur. Instagram bağlantıları Ayşegül’ün mevcut @lulashel profiline gider.
+
+## Katalog ve paylaşım
+
+- Katalogda her çalışma kalıcı bir `id` ve dolu bir `views` dizisiyle tanımlanır. İlk görsel tam eserdir. `alt` betimlemesi erişilebilirlik ve paylaşımda kullanılır. `title`, `year`, `technique`, `materials`, `dimensions`, `series`, `artistNote`, `featured` ve `slug` isteğe bağlıdır. Eser adları, notlar ve betimlemeler için düz metin veya dil koduyla anahtarlanmış bir nesne kullanılabilir. Şu anda Türkçe sunulur.
+- `js/model.js` içindeki `selection` ilk altılıyı kimlikle belirler. Sonra `featured` olarak işaretlenmiş eserler ve kalan katalog gelir. `artist` içindeki `portrait`, `studio` ve `handwriting` alanları onaylı fotoğraf geldiğinde `src` ve `alt` içeren bir nesne alır. Sadece doğrulanmış iletişim adresi `email` alanına yazılmalıdır.
+- Yayın kökü [ayseguldag.com](https://ayseguldag.com/). Katalog düzenlendikten sonra proje kökünde `node scripts/portfolyo.cjs` çalıştır. Bu komut ana sayfadaki SEO alanlarını, JavaScript olmadan kullanılabilen eser bağlantılarını, `eser/` sayfalarını, `robots.txt` ve `sitemap.xml` dosyalarını üretir. Adreslerin bozulmaması için yayımlanmış eserlerin kimlik ve adreslerini sabit tut.
+- Yeni görsel eklenirse geliştirme ortamında Sharp erişilebilirken `node scripts/portfolyo.cjs --images` çalıştır. `small` ve `thumb` dosyaları ile `paylasim/` altındaki JPEG kopyaları orijinallerden ayrı üretilir. Sunucuya yalnızca `ayseguldag/` içeriği gider.
+- [Amy Friend](https://www.amyfriend.ca/dare-alla-luce) ve [Johanna Goodman](https://www.johannagoodman.com/) eser sunumları, [Lola Dupre](https://loladupre.com/), [Filiz Piyale Onat](https://www.filizpiyale.com/) ve [Daniel Gordon](https://www.danielgordonstudio.com/) arşiv yapıları için incelendi. Burada eserlerin tarih ve seri bilgileri sağlanmadığından dolaşım tuval ve kâğıt filtrelerine dayanıyor.
 
 ## Mobil atölye
 
-Galerinin sonundaki Sayfayı boya düğmesi paleti açar. Malzemeler ilk kullanıma kadar yüklenmez. Atölye kapalıyken dokunmak sayfada iz bırakmaz.
+Galerinin sonundaki Bir iz bırak düğmesi paleti açar. Malzemeler ilk kullanıma kadar yüklenmez. Atölye kapalıyken dokunmak sayfada iz bırakmaz.
 
 Renk veya malzeme seçtiğinde Dokun modu açılır. Dokunarak bir iz bırakabilir, dikey kaydırarak gezinebilirsin. Çiz ile parmağını sürükleyip sürekli boyayabilir, Dokun ile kaydırmaya dönebilirsin. Bitir, izleri sayfada bırakır ve eserleri yeniden açabilmeni sağlar. Temizle, sayfanın konumunu koruyarak izleri kaldırır ve paleti başlangıç durumuna getirir. Yeni bir iz bırakana kadar temizlemeyi geri alabilirsin.
 
@@ -25,11 +33,11 @@ Gül aracı pembe ve beyaz taç yapraklarını sırayla bırakır. Ruj tek dokun
 - `onizleme/` küçük ekranlarda kullanılabilen 540 piksel genişlikte sekiz tuval önizlemesi içerir. Eser görüntüleyicisi tam boyutlu dosyaları açar.
 - `index.html` açılış seçkisini, Hakkımda taslağını, Instagram bağlantılarını ve kredileri içerir. Hakkımda metni verilen bilgilere dayanarak birinci tekil şahısla yazıldı. Ayşegül’ün doğrudan alıntısı değildir.
 - `js/galeri.js` sıralamayı, filtrelemeyi ve yakınlaştırmayı yönetir. `js/atolye.js` ziyaretçinin çizimlerini geçici bir katmanda tutar. Sayfa yenilenince izler silinir. Ziyaretçi çizimleri kaydedilmez veya paylaşılmaz.
-- `yazi/` dizinindeki Caveat dosyası [Google Fonts deposundan](https://github.com/google/fonts/tree/main/ofl/caveat) alındı. OFL lisansı yanında bulunur.
+- `yazi/` dizinindeki Caveat dosyası [Google Fonts deposundan](https://github.com/google/fonts/tree/main/ofl/caveat) alındı. OFL lisansı yanında bulunur. Tarayıcı için Türkçe karakterleri içeren Caveat WOFF2 alt kümesi kullanılır.
 
 ## Doğrulama
 
-Chrome ile Playwright kuruluysa `node tests/portfolio-browser.cjs` komutu dokunma, kaydırma, çizim, temizleme, geri alma ve galeri geçişlerini sınar. Bu isteğe bağlı test için fiziksel telefon gerekmez.
+Chrome ile Playwright kuruluysa `node tests/portfolio-browser.cjs` komutu dokunma, kaydırma, çizim, temizleme, geri alma ve galeri geçişlerini sınar. WebKit kuruluysa aynı testi `node tests/portfolio-browser.cjs --webkit` komutuyla çalıştır. Telefon ölçüleri tarayıcıda taklit edilir. Pano yazımı ve izin hatası testte canlandırılır.
 
 `npm test` oyun kontrollerini ve portfolyonun 73 görselinin önceki arşivle birebir eşleşmesini denetler. Yeni bir eser eklenirse katalogla birlikte `tests/portfolio.cjs` içindeki beklenen kayıt sayısını güncelle.
 

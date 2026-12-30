@@ -1,7 +1,7 @@
 // Optional interaction tests. Run with Playwright and Chrome installed.
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {chromium,webkit} = require('playwright');
 const root = path.resolve(__dirname,'../ayseguldag');
 
 async function swipe(page) {
@@ -14,18 +14,37 @@ async function swipe(page) {
 }
 
 async function check(browser,width,height) {
-  const mobile = width<500;
+  const mobile = width<=768;
+  const chrome = browser.browserType().name()==='chromium';
   const page = await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(6000);
+  console.log('Testing',browser.browserType().name(),width);
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url = new URL(route.request().url());
-    const file = path.resolve(root,'.'+url.pathname);
+    const file = path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
     if (url.origin!=='http://studio.test'||!file.startsWith(root+path.sep)) return route.abort();
     return route.fulfill({path:file});
   });
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copied=url}}});
+  });
   await page.goto('http://studio.test/index.html');
+  await page.evaluate(()=>document.fonts.ready);
+  const layout = async (stage,selector)=>{
+    const report = await page.evaluate(selector=>{
+      const boxes = [...document.querySelectorAll(selector)].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
+      return {
+        overflow:document.documentElement.scrollWidth>innerWidth,
+        overlap:boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)),
+        small:boxes.some(b=>b.width<39||b.height<39)
+      };
+    },selector);
+    assert.deepEqual(report,{overflow:false,overlap:false,small:false},stage+' '+width+' '+JSON.stringify(report));
+  };
+  await layout('hero','nav a,.instagram,.desk button,.down');
+  assert.deepEqual(await page.locator('.desk button').evaluateAll(items=>items.map(i=>i.dataset.work)),['kagit-17','tuval-01','kagit-36']);
   const tap = selector => mobile ? page.tap(selector) : page.click(selector);
   const pause = () => page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const ink = () => page.evaluate(()=>{
@@ -35,12 +54,26 @@ async function check(browser,width,height) {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.ok(!await page.isVisible('#kit'));
   await tap('.down');
-  assert.equal(await page.locator('.spread button').count(),6);
-  await tap('.spread button');
+  assert.equal(await page.locator('.spread a').count(),6);
+  await layout('gallery','.spread a,#filters button');
+  assert.deepEqual(await page.locator('.spread a').evaluateAll(items=>items.map(i=>i.dataset.work)),['tuval-02','kagit-29','kagit-11','kagit-39','tuval-03','kagit-32']);
+  await tap('.spread a');
   assert.equal(await page.textContent('#position'),'1 / 47');
-  if (mobile) {
-    await page.selectOption('#angle',{index:2});
-    assert.match(await page.getAttribute('#large','src'),/tuval-01-2.webp/);
+  await layout('viewer','#prev,#next,#close,#copy,.links a');
+  await tap('#views button:nth-child(3)');
+  assert.match(await page.getAttribute('#large','src'),/tuval-02-2.webp/);
+  await tap('#zoom');
+  assert.equal(await page.getAttribute('#zoom','aria-pressed'),'true');
+  await page.locator('#frame').evaluate(el=>{el.scrollTop=15;el.scrollLeft=15});
+  assert.ok(await page.locator('#frame').evaluate(el=>el.scrollLeft>0&&el.scrollTop>0));
+  await tap('#zoom');
+  await tap('#copy');
+  assert.equal(await page.evaluate(()=>window.copied),'http://studio.test/eser/tuval-02.html');
+  await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('blocked')}});
+  await tap('#copy');
+  assert.equal(await page.inputValue('#manual'),'http://studio.test/eser/tuval-02.html');
+  await page.locator('#next').focus();
+  if (mobile && chrome) {
     const input = await page.context().newCDPSession(page);
     for (const [type,x] of [['touchStart',265],['touchMove',170],['touchMove',85],['touchEnd',0]]) {
       await input.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:190}]:[]});
@@ -51,22 +84,44 @@ async function check(browser,width,height) {
   assert.equal(await page.getAttribute('#zoom','aria-pressed'),'false');
   assert.equal(await page.getAttribute('#viewer a','href'),'https://www.instagram.com/lulashel/');
   await tap('#close');
+  await page.waitForSelector('#viewer',{state:'hidden'});
+  await tap('.spread a:nth-child(6)');
+  await tap('#next');
+  const seventh = await page.evaluate(()=>portfolio.all[6].id);
+  await tap('#close');
+  await page.waitForFunction(id=>document.activeElement?.dataset.work===id,seventh);
+  await pause();
+  assert.ok(await page.evaluate(()=>{const r=document.activeElement.getBoundingClientRect();return r.top<innerHeight && r.bottom>60}));
+  await tap('#earlier');
   const ids = [];
   for (;;) {
-    ids.push(...await page.locator('.spread button').evaluateAll(items=>items.map(item=>item.dataset.work)));
+    ids.push(...await page.locator('.spread a').evaluateAll(items=>items.map(item=>item.dataset.work)));
     if (await page.isDisabled('#later')) break;
     await tap('#later');
   }
   assert.equal(ids.length,47);
   assert.equal(new Set(ids).size,47);
   await tap('#earlier');
-  assert.equal(await page.locator('.spread button').first().getAttribute('data-work'),ids[36]);
+  assert.equal(await page.locator('.spread a').first().getAttribute('data-work'),ids[36]);
+  await tap('[data-filter=kagit]');
+  await tap('.spread a:nth-child(6)');
+  await tap('#next');
+  const paper7 = await page.evaluate(()=>portfolio.filter('kagit')[6].id);
+  await page.goBack();
+  await page.waitForFunction(id=>document.activeElement?.dataset.work===id,paper7);
+  assert.equal(await page.getAttribute('[data-filter=kagit]','aria-pressed'),'true');
+  await page.goForward();
+  await page.waitForSelector('#viewer[open]');
+  assert.ok(page.url().endsWith('/'+paper7+'.html'));
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#viewer',{state:'hidden'});
   await tap('nav a[href="#iletisim"]');
-  assert.ok(await page.locator('#iletisim a').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
+  assert.ok(await page.locator('#iletisim a[href]').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
   await tap('#try');
   assert.equal(await page.locator('#materials button').count(),12);
   await tap('#materials button:has-text("Ruj")');
-  if (mobile) {
+  await layout('paint','#colors button,#options,#tap,#draw,#actions button');
+  if (mobile && chrome) {
     // A tap during inertial scrolling stops the fling instead of selecting a tool.
     await page.evaluate(()=>document.addEventListener('scrollend',()=>window.scrollSettled=true,{once:true}));
     await swipe(page);
@@ -78,6 +133,8 @@ async function check(browser,width,height) {
     await pause();
     await swipe(page);
     assert.equal(await page.evaluate(()=>scrollY),0,'Drawing must not scroll');
+  } else if(mobile) {
+    await page.touchscreen.tap(160,210);
   } else {
     await page.mouse.move(130,210);
     await page.mouse.down();
@@ -111,21 +168,35 @@ async function check(browser,width,height) {
   await pause();
   assert.ok(await ink());
   await tap('.two');
+  assert.equal(await page.isVisible('#layer'),false);
   assert.match(await page.getAttribute('#large','src'),/^eserler\/tuval\//);
   await tap('#close');
+  await page.waitForSelector('#viewer',{state:'hidden'});
   await tap('nav a');
   await tap('#clear');
   assert.ok(await page.evaluate(()=>scrollY>0));
   await tap('[data-filter=tuval]');
-  assert.equal(await page.locator('.spread button').count(),5);
+  assert.equal(await page.locator('.spread a').count(),5);
+  assert.equal(await page.locator('#colors button').count(),6);
+  await page.goto('http://studio.test/eser/tuval-01.html');
+  await page.waitForSelector('#viewer[open]');
+  await tap('#next');
+  await tap('#close');
+  await page.waitForSelector('#collection a:focus');
+  await page.waitForFunction(()=>document.activeElement?.dataset.work==='tuval-04');
   assert.deepEqual(errors,[]);
   await page.close();
   console.log('PASS: portfolio interactions',width,height);
 }
 
 (async()=>{
-  const browser = await chromium.launch({channel:'chrome'});
-  try {
-    for(const size of [[360,640],[390,844],[1440,900]]) await check(browser,...size);
-  } finally {await browser.close()}
+  const sizes = [[320,568],[360,640],[390,844],[430,932],[768,1024],[1440,900],[1920,1080]];
+  for (const engine of process.argv.includes('--webkit')?[webkit]:[chromium]) {
+    const browser = await engine.launch(engine===chromium?{channel:'chrome'}:{});
+    try {
+      for(let i=0;i<sizes.length;i+=2) {
+        await Promise.all(sizes.slice(i,i+2).map(size=>check(browser,...size)));
+      }
+    } finally {await browser.close()}
+  }
 })().catch(e=>{console.error(e);process.exitCode=1});
