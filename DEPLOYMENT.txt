@@ -1,3 +1,9 @@
+ayseguldag.com için portfolyo ve iki oyun
+
+Mevcut sitenin yedeğini al. ayseguldag-rev24-cpanel.zip içeriğini alan adının belge köküne aç. index.html doğrudan kökte olmalı. GitHub üzerinden kurulum için ayseguldag/ klasörünün içindekileri aynı konuma kopyala. Ayrıntılar PORTFOLYO.md dosyasındadır.
+
+Yalnızca bağımsız oyun kurulumu için eski notlar
+
 RENK ATLASI - cPanel kurulum
 
 ZIP dosyasini public_html icinde acin. Iki HTML dosyasinin ve renk-atlasi-assets klasorunun public_html icinde ayni seviyede oldugunu kontrol edin.

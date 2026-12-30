@@ -11,6 +11,9 @@
     base.href = location.href.split('#')[0];
   }
   const dialog = $('viewer');
+  const workURL = work=>ui.url(new URL(path(work),home));
+  const homeTitle = 'Ayşegül Dağ — Tuval, analog fotoğraf ve kolaj';
+  let activeView = 0;
   let group = all, start = 0, sequence = all, index, origin, opener;
   const pageSize = 6;
   const filters = document.querySelectorAll('[data-filter]');
@@ -53,7 +56,7 @@
       const batch = group.slice(start,start+pageSize);
       for (const work of batch) {
         const button = document.createElement('a');
-        button.href = path(work);
+        button.href = workURL(work);
         const label = document.createElement('span');
         const image = new Image();
         const {src,w,h} = work.views[0];
@@ -93,7 +96,6 @@
         renderPage(0);
       };
     }
-    renderPage(0);
     const focus = new URL(location.href).searchParams.get('eser');
     if (byId.has(focus)) {
       const requested = new URL(location.href).searchParams.get('filtre');
@@ -101,8 +103,8 @@
         [...filters].find(b=>b.dataset.filter===requested)?.click();
       }
       window.addEventListener('load',()=>requestAnimationFrame(()=>locate(byId.get(focus))),{once:true});
-      base.href = home;
-      history.replaceState(null,'',home+'#calismalar');
+      base.href = ui.url(home).href;
+      history.replaceState(null,'',ui.url(home+'#calismalar'));
     }
   }
 
@@ -119,7 +121,7 @@
   function zoom(on, x=.5, y=.5) {
     const frame = $('frame');
     $('zoom').setAttribute('aria-pressed',on);
-    $('zoom').setAttribute('aria-label',on?'Uzaklaştır':'Yakınlaştır');
+    ui.attr($('zoom'),'aria-label',on?'Uzaklaştır':'Yakınlaştır');
     frame.scrollLeft = on ? frame.scrollWidth*x-frame.clientWidth/2 : 0;
     frame.scrollTop = on ? frame.scrollHeight*y-frame.clientHeight/2 : 0;
   }
@@ -138,7 +140,7 @@
     const play = $('playArt');
     play.hidden = !/^kagit-(0[1-9]|[1-3]\d|4[0-2])$/.test(work.id);
     if (play.hidden) play.removeAttribute('href');
-    else play.href = new URL('renk-atlasi/?eser='+work.id,home).href;
+    else play.href = ui.url(new URL('renk-atlasi/?eser='+work.id,home));
     $('position').textContent = (index+1)+' / '+sequence.length;
     $('shareStatus').textContent = '';
     $('manual').hidden = true;
@@ -150,13 +152,14 @@
       return p;
     }));
     const state = {work:work.id,origin,type};
-    history.replaceState(state,'',new URL(path(work),home));
+    history.replaceState(state,'',workURL(work));
     document.title = title(work)+' — Ayşegül Dağ';
     function show(i) {
+      activeView = i;
       zoom(false);
       const photo = work.views[i];
       $('large').src = photo.src;
-      $('large').alt = (photo.label ? photo.label+' · ' : '')+(local(work.alt)||title(work));
+      $('large').alt = (photo.label ? ui.t(photo.label)+' · ' : '')+(local(work.alt)||title(work));
       Array.from(bar.children).forEach((button,j)=>button.setAttribute('aria-pressed',j===i));
       bar.children[i]?.scrollIntoView({inline:'nearest',block:'nearest',behavior:'instant'});
     }
@@ -167,14 +170,14 @@
       const image = new Image();
       image.src = photo.thumb||photo.src;
       image.alt = '';
-      button.append(image,photo.label || String(i+1));
+      button.append(image,photo.label ? ui.t(photo.label) : String(i+1));
       button.onclick = ()=>show(i);
       bar.append(button);
     });
     show(view);
   }
 
-  const originalTitle = document.title;
+
   function open(id,source,view=0) {
     origin = source;
     sequence = source==='collection' ? group : all;
@@ -185,7 +188,7 @@
   function restore() {
     if (!dialog.open) return;
     dialog.close();
-    document.title = originalTitle;
+    document.title = ui.t(homeTitle);
     if (origin==='collection') {
       const work = sequence[index];
       // Browser history may restore scroll after popstate. Recenter on the next frame.
@@ -195,7 +198,7 @@
   }
   function close() {
     if (direct) {
-      const url = new URL(home);
+      const url = ui.url(home);
       url.searchParams.set('eser',sequence[index].id);
       if (type) url.searchParams.set('filtre',type);
       location.replace(url);
@@ -221,18 +224,56 @@
       else restore();
     });
   }
+  const gameLinks = [...document.querySelectorAll('.atlas-start,.puzzle-preview')];
+  const description = document.querySelector('meta[name="description"]');
+  const originalDescription = description.content;
+  function localize() {
+    if (!direct) {
+      const entry = ui.url(base.href);
+      base.href = entry.href;
+      for (const link of gameLinks) link.href = ui.url(link.href);
+      renderPage(start);
+      description.content = ui.lang==='en'
+        ? 'Explore Ayşegül Dağ’s paintings, film photographs and collages, discover her materials and get in touch.'
+        : originalDescription;
+    } else {
+      const original = byId.get(direct);
+      document.querySelector('.static h1').textContent = title(original);
+      description.content = local(original.alt);
+      document.querySelectorAll('.static img').forEach(img=>img.alt=local(original.alt));
+    }
+    if (!dialog.open) {
+      document.title = ui.t(homeTitle);
+      return;
+    }
+    // Keep the selected angle and zoom position while relabelling the viewer.
+    const work = sequence[index];
+    const frame = $('frame');
+    const left = frame.scrollLeft, top = frame.scrollTop;
+    const enlarged = $('zoom').getAttribute('aria-pressed')==='true';
+    browse(0,activeView);
+    if (enlarged) {
+      zoom(true);
+      frame.scrollLeft = left;
+      frame.scrollTop = top;
+    }
+  }
+  ui.onChange(localize);
+  window.addEventListener('popstate',()=>{
+    history.replaceState(history.state,'',ui.url(location.href));
+  });
   $('copy').onclick = async()=>{
-    const url = new URL(path(sequence[index]),home).href;
+    const url = workURL(sequence[index]).href;
     const manual = $('manual');
     try {
       await navigator.clipboard.writeText(url);
-      $('shareStatus').textContent = 'Bağlantı kopyalandı.';
+      ui.set($('shareStatus'),'Bağlantı kopyalandı.');
     } catch {
       manual.hidden = false;
       manual.value = url;
       manual.focus();
       manual.select();
-      $('shareStatus').textContent = 'Bağlantıyı seçip kopyalayabilirsin.';
+      ui.set($('shareStatus'),'Bağlantıyı seçip kopyalayabilirsin.');
     }
   };
   dialog.oncancel = e=>{e.preventDefault();close()};

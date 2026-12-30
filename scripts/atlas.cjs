@@ -7,6 +7,7 @@ module.exports = function buildAtlas(root,model) {
   const source = path.resolve(__dirname,'../public');
   const target = path.join(root,'renk-atlasi');
   const assets = 'renk-atlasi-assets';
+  fs.copyFileSync(path.join(source,assets,'language.js'),path.join(root,'js/language.js'));
   const read = file => fs.readFileSync(path.join(source,file));
   const originals = vm.runInNewContext(read(assets+'/art.js').toString()+'\nART');
   const art = originals.map((item,index)=>{

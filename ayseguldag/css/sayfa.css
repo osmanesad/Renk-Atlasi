@@ -234,6 +234,27 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
   .atlas-start{font-size:16px}
   #playArt:not([hidden]){font-size:14px;padding-inline:10px;gap:6px}
 }
+.utilities{display:flex;align-items:center;gap:14px}
+.language{min-width:44px;min-height:44px;display:grid;place-items:center;font:600 14px/1 var(--sans);letter-spacing:.05em}
+.utilities .language{border-radius:50%;border:1px solid #361f2b45}
+.utilities .language:hover{border-color:currentColor}
+.bar .language{position:absolute;left:3vw}
+html:lang(en) .signature p{gap:.48em}
+:lang(en) .down{font-size:26px}
+@media(max-width:680px){
+  .utilities{gap:2px}
+  .utilities .language{border:0}
+  .bar{padding:0 43px}
+  :lang(en) .down{font-size:23px}
+  :lang(en) .signature p{font-size:clamp(14px,4vw,20px)}
+}
+@media(max-width:400px){
+  .utilities .instagram{display:none}
+}
+@media(max-width:360px){
+  .bar>div{min-width:0;width:calc(94vw - 196px)}
+  #caption{font-size:20px}
+}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::after,*::before{transition:none!important;animation:none!important}

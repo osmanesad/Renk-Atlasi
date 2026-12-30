@@ -11,7 +11,7 @@ const works = vm.runInNewContext(read('eserler/katalog.js')+'\neserler');
 const byId = new Map(works.map(work=>[work.id,work]));
 assert.equal(works.length,47);
 assert.equal(byId.size,47);
-assert.ok(works.every(work=>work.alt?.trim()),'Her eserin bir görsel betimlemesi olmalı.');
+assert.ok(works.every(work=>work.alt?.tr?.trim() && work.alt?.en?.trim()),'Her eserin bir görsel betimlemesi olmalı.');
 
 const sources = [
   ['tuval','tuvaller/fotograflar.js','CANVASES'],

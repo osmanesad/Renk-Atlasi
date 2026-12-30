@@ -1,6 +1,10 @@
 # Söğürmeli Yokuş ve Ayşegül’ün Renk Atlası
 
-İstanbul’da yağmurlu bir geceyle başlayan, analog fotoğraflar ve kolajlarla devam eden iki Türkçe tarayıcı oyunu. İki oyun da bağımsız oynanabilir. Aralarında menüden geçiş yapabilirsin.
+İstanbul’da yağmurlu bir geceyle başlayan, analog fotoğraflar ve kolajlarla devam eden iki tarayıcı oyunu. İki oyun da bağımsız oynanabilir. Aralarında menüden geçiş yapabilirsin.
+
+## ayseguldag.com
+
+Portfolyo ve Renk Atlası Türkçe ve İngilizce kullanılabilir. Söğürmeli Yokuş Türkçedir. Birleşik siteyi kurmak için `ayseguldag/` dizininin **içeriğini** alan adının web köküne kopyala. `index.html` doğrudan kökte, oyunlar `renk-atlasi/` altında yer alır. [Portfolyo ve yayın rehberi](PORTFOLYO.md) yerel önizleme ve paketleme adımlarını içerir. Aşağıdaki `public/` talimatları yalnızca oyunları bağımsız kurmak içindir.
 
 ## Söğürmeli Yokuş
 

@@ -1,8 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 class E{constructor(){this.children=[];this.hidden=false;this.style={setProperty(){}};this.dataset={};this.classList={toggle(){},add(){},remove(){}};this.listeners={}}replaceChildren(){this.children=[]}append(...v){this.children.push(...v);for(let x of v)x.parent=this}insertBefore(t){this.append(t)}remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}querySelectorAll(){return this.children.filter(x=>x.className?.split(' ').includes('tile'))}setAttribute(){}focus(){}showModal(){this.open=true}close(){this.open=false;this.listeners.close?.()}addEventListener(k,v){this.listeners[k]=v}getBoundingClientRect(){return {left:0,top:0,width:100,height:100}}getContext(){return {fillRect(){},rotate(){},strokeRect(){},drawImage(){},save(){},translate(){},scale(){},restore(){}}}closest(){return this}contains(t){return this.children.includes(t)}setPointerCapture(){}releasePointerCapture(){}}
 const els={},by=id=>els[id]??=new E(),listeners={};let stored={},target=null;
-const ctx=vm.createContext({document:{getElementById:by,querySelectorAll:()=>[],createElement:()=>new E(),body:new E(),documentElement:new E(),elementFromPoint:()=>target},window:{scrollTo(){},addEventListener(k,v){listeners[k]=v}},localStorage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},clearTimeout,setTimeout:()=>1,console,requestAnimationFrame:()=>0,performance:{now:()=>1000},matchMedia:()=>({matches:false})});
-const scripts=['art.js','game.js','walk.js','work.js','book.js','companion.js'].map(x=>fs.readFileSync(path.join(__dirname,'../public/renk-atlasi-assets',x),'utf8'));scripts.forEach(s=>vm.runInContext(s,ctx));const run=s=>vm.runInContext(s,ctx);
+const ctx=vm.createContext({URL,location:{href:'http://studio.test/'},document:{getElementById:by,querySelectorAll:()=>[],createElement:()=>new E(),body:new E(),documentElement:new E(),elementFromPoint:()=>target},window:{scrollTo(){},addEventListener(k,v){listeners[k]=v}},localStorage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},clearTimeout,setTimeout:()=>1,console,requestAnimationFrame:()=>0,performance:{now:()=>1000},matchMedia:()=>({matches:false})});
+const scripts=['language.js','english.js','art.js','game.js','walk.js','work.js','book.js','companion.js'].map(x=>fs.readFileSync(path.join(__dirname,'../public/renk-atlasi-assets',x),'utf8'));scripts.forEach(s=>vm.runInContext(s,ctx));const run=s=>vm.runInContext(s,ctx);
 
 assert.equal(run('ART.length'),42); assert.equal(by('map').children.length,8);
 run("$('start').onclick()");assert.equal(run('current'),1);assert.equal(run('lesson'),true);assert.equal(run('n'),2);assert.equal(by('board').children.length,4);assert.equal(by('difficulty').hidden,true);assert.equal(by('lessonBanner').hidden,false);
@@ -71,3 +71,20 @@ assert(again('layers[0].color===mint'));
 again('localStorage.setItem=()=>{throw Error()};saveTrip();saveBook();save();enterStreet()');
 assert.equal(again('view'),'walk');
 console.log('PASS: cat poses, secret, journal, workshop and failed storage');
+
+// A URL override must also work when the browser blocks persistent storage.
+const en=vm.createContext({...ctx,location:{href:'http://studio.test/?lang=en'},
+  localStorage:{getItem(){throw Error()},setItem(){throw Error()}}});
+scripts.forEach(s=>vm.runInContext(s,en));
+const english=s=>vm.runInContext(s,en);
+assert.equal(english('ui.lang'),'en');
+assert(english("stops.every(s=>['title','mood','desc','hint'].every(k=>ui.t(s[k])!==s[k]))"));
+english('startScene(1,true)');
+assert.equal(by('scene').textContent,'First collage');
+english('enterStreet();moveCat(target()[0]-px,target()[1]-py);$("take").onclick();openBook()');
+assert.match(by('bookCount').textContent,/seen/);
+assert.match(by('log').children[0].textContent,/Collected/);
+english('materials();$("supplies").children[0].onclick()');
+assert.match(by('layerLabel').textContent,/Photo/);
+assert.equal(english('layers[0].type'),'Fotoğraf');
+console.log('PASS: English lesson, stops, journal and studio with storage disabled');

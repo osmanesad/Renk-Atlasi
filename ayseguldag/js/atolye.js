@@ -271,13 +271,13 @@
     $('mode').hidden = !active;
     $('actions').hidden = !active&&!marks.length&&!undoClear;
     $('done').hidden = !active&&!open&&!undoClear;
-    $('done').querySelector('span').textContent = active ? 'Bitir' : 'Kapat';
+    ui.set($('done').querySelector('span'),active ? 'Bitir' : 'Kapat');
     $('clear').hidden = !active&&!marks.length;
-    $('undo').querySelector('span').textContent = undoClear ? 'Temizlemeyi geri al' : 'Geri al';
+    ui.set($('undo').querySelector('span'),undoClear ? 'Temizlemeyi geri al' : 'Geri al');
     kit.classList.toggle('edited',!$('actions').hidden);
     $('options').setAttribute('aria-expanded',open);
-    $('options').querySelector('b').textContent = open ? 'Kapat' : 'Malzemeler';
-    $('selected').textContent = tool;
+    ui.set($('options').querySelector('b'),open ? 'Kapat' : 'Malzemeler');
+    ui.set($('selected'),tool);
     $('undo').disabled = !marks.length&&!undoClear;
     $('clear').disabled = !marks.length;
     [...$('colors').children].forEach((b,i)=>b.setAttribute('aria-pressed',active&&color===i));
@@ -293,9 +293,9 @@
     tool = kind;
     active = true;
     expand(false);
-    $('status').textContent = touch.matches
+    ui.set($('status'),touch.matches
       ? (drawing ? 'Parmağınla çiz. Kaydırmak için Dokun’u seç.' : 'İz bırakmak için dokun, gezinmek için kaydır.')
-      : 'Tıkla ya da sürükle. Bitirmek için Esc’ye bas.';
+      : 'Tıkla ya da sürükle. Bitirmek için Esc’ye bas.');
     layer.focus({preventScroll:true});
   }
   function samples() {
@@ -316,7 +316,9 @@
       icon.width = 110;
       icon.height = 88;
       icon.setAttribute('aria-hidden','true');
-      b.append(icon,kind);
+      const label = document.createElement('span');
+      ui.set(label,kind);
+      b.append(icon,label);
       b.onclick = ()=>select(kind);
       $('materials').append(b);
     }
@@ -328,8 +330,8 @@
     names.forEach((name,i)=>{
       const b = document.createElement('button'), img = new Image();
       img.src = 'malzeme/boya-'+i+'.webp';
-      img.alt = name;
-      b.title = name;
+      ui.attr(img,'alt',name);
+      ui.attr(b,'title',name);
       b.append(img);
       b.onclick = ()=>{
         color = i;

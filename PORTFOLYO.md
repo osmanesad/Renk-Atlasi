@@ -1,10 +1,16 @@
-# Ayşegül Dağ portfolyosu · Revizyon 2.3
+# Ayşegül Dağ portfolyosu · Revizyon 2.4
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-rev23-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Oyunlar `renk-atlasi/` altında yer alır. Eski portfolyo ve sunucu ayarları pakete eklenmez.
+`ayseguldag-rev24-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Oyunlar `renk-atlasi/` altında yer alır. Eski portfolyo ve sunucu ayarları pakete eklenmez.
+
+## Dil seçimi
+
+Portfolyo ve Renk Atlası ilk ziyarette Türkçe açılır. EN ve TR düğmeleri sayfayı yenilemeden dili değiştirir. Tarayıcı izin verirse tercih `aysegul-language-v1` anahtarında saklanır. Paylaşılabilir İngilizce bağlantılar için `/?lang=en`, `/eser/kagit-17.html?lang=en` veya `/renk-atlasi/?lang=en` kullan. Türkçeye doğrudan dönmek için `?lang=tr` ekle. Söğürmeli Yokuş Türkçe kalır.
+
+Portfolyo metinleri `ayseguldag/js/english.js`, oyun metinleri `public/renk-atlasi-assets/english.js` içindedir. Ortak dil kodu `public/renk-atlasi-assets/language.js` içinde tutulur. Değişikliklerden sonra `node scripts/portfolyo.cjs` ile dağıtım dosyalarını güncelle ve `npm test` çalıştır.
 
 ## Renk Atlası
 
@@ -31,7 +37,7 @@ Menüde, sekmede ve mobil ana ekranda `malzeme/ad-180.png` kullanılır. Kontrol
 
 ## Katalog ve paylaşım
 
-- Katalogda her çalışma kalıcı bir `id` ve dolu bir `views` dizisiyle tanımlanır. İlk görsel tam eserdir. `alt` betimlemesi erişilebilirlik ve paylaşımda kullanılır. `title`, `year`, `technique`, `materials`, `dimensions`, `series`, `artistNote`, `featured` ve `slug` isteğe bağlıdır. Eser adları, notlar ve betimlemeler için düz metin veya dil koduyla anahtarlanmış bir nesne kullanılabilir. Şu anda Türkçe sunulur.
+- Katalogda her çalışma kalıcı bir `id` ve dolu bir `views` dizisiyle tanımlanır. İlk görsel tam eserdir. `alt` betimlemesi erişilebilirlik ve paylaşımda kullanılır. `title`, `year`, `technique`, `materials`, `dimensions`, `series`, `artistNote`, `featured` ve `slug` isteğe bağlıdır. Eser adları, notlar ve betimlemeler için düz metin veya dil koduyla anahtarlanmış bir nesne kullanılabilir. Türkçe ve İngilizce betimlemeler için `alt.tr` ve `alt.en` alanlarını doldur.
 - `js/model.js` içindeki `selection` ilk altılıyı kimlikle belirler. Sonra `featured` olarak işaretlenmiş eserler ve kalan katalog gelir. `artist` içindeki `portrait`, `studio` ve `handwriting` alanları onaylı fotoğraf geldiğinde `src` ve `alt` içeren bir nesne alır. Sadece doğrulanmış iletişim adresi `email` alanına yazılmalıdır.
 - Yayın kökü [ayseguldag.com](https://ayseguldag.com/). Katalog düzenlendikten sonra proje kökünde `node scripts/portfolyo.cjs` çalıştır. Bu komut ana sayfadaki SEO alanlarını, JavaScript olmadan kullanılabilen eser bağlantılarını, `eser/` sayfalarını, `robots.txt` ve `sitemap.xml` dosyalarını üretir. Adreslerin bozulmaması için yayımlanmış eserlerin kimlik ve adreslerini sabit tut.
 - Yeni görsel eklenirse geliştirme ortamında Sharp erişilebilirken `node scripts/portfolyo.cjs --images` çalıştır. `small` ve `thumb` dosyaları ile `paylasim/` altındaki JPEG kopyaları orijinallerden ayrı üretilir. Sunucuya yalnızca `ayseguldag/` içeriği gider.

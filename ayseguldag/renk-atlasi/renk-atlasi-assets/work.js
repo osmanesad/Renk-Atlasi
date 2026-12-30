@@ -1,8 +1,8 @@
 'use strict';
 const paper=$('paper'), photos=new Map(), historyStack=[];
 let layers=[], active=-1, grip=null;
-function tool(parent,label,action){
-  const b=document.createElement('button');b.textContent=label;b.onclick=action;
+function tool(parent,label,action,...values){
+  const b=document.createElement('button');ui.set(b,label,...values);b.onclick=action;
   $(parent).append(b);return b;
 }
 function photo(id){
@@ -37,7 +37,7 @@ function paint(exporting=false){
     c.strokeStyle='#271940';c.lineWidth=6;c.strokeRect(-w/2,-h/2,w,h);
     c.strokeStyle='#6fffe4';c.lineWidth=3;c.strokeRect(-w/2,-h/2,w,h);c.restore();
   }
-  $('layerLabel').textContent=layers.length?(active+1)+' / '+layers.length+' · '+layers[active].type:'Çantandan bir malzeme seç';
+  ui.set($('layerLabel'),layers.length?'{0} / {1} · {2}':'Çantandan bir malzeme seç',active+1,layers.length,layers[active]?.type);
   $('undo').disabled=!historyStack.length;
   $('png').disabled=!layers.length||layers.some(l=>l.type==='Fotoğraf'&&!photo(l.id).naturalWidth);
 }
@@ -52,10 +52,10 @@ function addLayer(type,id,color){
 function materials(){
   $('supplies').replaceChildren();
   if(secret)tool('supplies','✦ Nane yeşili',()=>addLayer('Renk',0,mint)).style.borderColor=mint;
-  if(!found.size&&!secret)$('supplies').append('Sokakta parlayan fotoğrafı alarak çantanı doldur.');
+  if(!found.size&&!secret)ui.set($('supplies'),'Sokakta parlayan fotoğrafı alarak çantanı doldur.');
   for(const s of stops.filter(s=>found.has(s.id))){
     for(const type of ['Fotoğraf','Renk','Doku']){
-      const b=tool('supplies',type+' '+s.id,()=>addLayer(type,s.id,s.color));
+      const b=tool('supplies','{0} {1}',()=>addLayer(type,s.id,s.color),type,s.id);
       b.style.borderColor=s.color;
       if(type==='Fotoğraf'){
         const thumb=document.createElement('img');thumb.src=art(s.id).src;thumb.alt='';b.append(thumb);

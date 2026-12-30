@@ -3,7 +3,7 @@ const mint='#80ffbf';
 let secret=readAtlas('mint',false)===true,pose='',poseStart=0;
 function resetPet(){
   pose='';
-  $('purr').textContent=secret?'✦ Nane yeşili çantanda.':'Bir sır mı var? Kraliçe Tabağı’nın kokladığı yere dikkat et.';
+  ui.set($('purr'),secret?'✦ Nane yeşili çantanda.':'Bir sır mı var? Kraliçe Tabağı’nın kokladığı yere dikkat et.');
 }
 function react(action){
   held.clear();pose=action;poseStart=performance.now();
@@ -15,7 +15,7 @@ function react(action){
       msg='✦ Nane yeşili! Rengi defterinde ve atölyende bulabilirsin.';
     }
   }
-  $('purr').textContent=msg;
+  ui.set($('purr'),msg);
 }
 for(const action of ['sit','hop','sniff'])$(action).onclick=()=>react(action);
 function drawPet(c,t,moving){

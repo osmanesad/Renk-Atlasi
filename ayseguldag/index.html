@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="css/kagit.css">
   <link rel="stylesheet" href="css/atolye.css">
   <script defer src="eserler/katalog.js"></script>
+  <script defer src="js/language.js"></script>
+  <script defer src="js/english.js"></script>
   <script defer src="js/model.js"></script>
   <script defer src="js/galeri.js"></script>
   <script defer src="js/atolye.js"></script>
@@ -40,10 +42,13 @@
   <nav aria-label="Ana menü">
     <a href="#calismalar">Eserler</a><a href="#renk-atlasi">Oyun</a><a href="#aysegul">Hakkımda</a><a href="#iletisim">İletişim</a>
   </nav>
+  <div class="utilities">
+  <button type="button" class="language" data-language lang="en" aria-label="Switch to English">EN</button>
   <a class="instagram" href="https://www.instagram.com/lulashel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @lulashel">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
     <span>@lulashel</span>
   </a>
+  </div>
 </header>
 <main>
   <section id="bas" aria-label="Eser seçkisi">
@@ -182,6 +187,7 @@
 
 <dialog id="viewer" aria-labelledby="caption">
   <div class="bar">
+    <button type="button" class="language" data-language lang="en" aria-label="Switch to English">EN</button>
     <button id="prev" aria-label="Önceki eser"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <div aria-live="polite"><h2 id="caption"></h2><span id="position"></span></div>
     <button id="next" aria-label="Sonraki eser"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>

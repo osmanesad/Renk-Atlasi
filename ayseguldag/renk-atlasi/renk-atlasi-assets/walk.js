@@ -16,13 +16,13 @@ function saveTrip(){storeAtlas('street',{stopNo,x:px,y:py,found:[...found]})}
 function near(){const [x,y]=target();return Math.hypot(px-x,py-y)<32}
 function refreshStreet(){
   const s=stops[stopNo], collected=found.has(s.id);
-  $('place').textContent=s.mood;
+  ui.set($('place'),s.mood);
   $('number').textContent=(stopNo+1)+' / 8';
-  $('bag').textContent='ÇANTA '+found.size+'/8';
+  ui.set($('bag'),'ÇANTA {0}/8',found.size);
   $('take').disabled=!collected&&!near();
-  $('take').textContent=collected?'Yapbozu aç':'Fotoğrafı al';
-  $('clue').textContent=collected?'✦ Fotoğraf, renk ve doku çantanda.'+(done.has(s.id)?' ✓ Kolaj tamamlandı.':''):
-    near()?'Fotoğrafı buldun! E ile çantana ekle.':(target()[0]>px?'Sağa git →':'← Sola git')+' Parlayan fotoğrafa yaklaş.';
+  ui.set($('take'),collected?'Yapbozu aç':'Fotoğrafı al');
+  ui.set($('clue'),collected?'✦ Fotoğraf, renk ve doku çantanda.{0}':near()?'Fotoğrafı buldun! E ile çantana ekle.':'{0} Parlayan fotoğrafa yaklaş.',
+    collected?(done.has(s.id)?' ✓ Kolaj tamamlandı.':''):(target()[0]>px?'Sağa git →':'← Sola git'));
 }
 let frameTime=0,streetRequest=0;
 function enterStreet(){

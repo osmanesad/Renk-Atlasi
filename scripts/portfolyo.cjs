@@ -55,6 +55,8 @@ for(const work of all) {
   <link rel="apple-touch-icon" sizes="180x180" href="../malzeme/ad-180.png">
   <link rel="stylesheet" href="../css/sayfa.css">
   <script defer src="../eserler/katalog.js"></script>
+  <script defer src="../js/language.js"></script>
+  <script defer src="../js/english.js"></script>
   <script defer src="../js/model.js"></script>
   <script defer src="../js/galeri.js"></script>
 </head>

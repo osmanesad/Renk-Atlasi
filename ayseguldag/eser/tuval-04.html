@@ -23,6 +23,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../malzeme/ad-180.png">
   <link rel="stylesheet" href="../css/sayfa.css">
   <script defer src="../eserler/katalog.js"></script>
+  <script defer src="../js/language.js"></script>
+  <script defer src="../js/english.js"></script>
   <script defer src="../js/model.js"></script>
   <script defer src="../js/galeri.js"></script>
 </head>
@@ -40,6 +42,7 @@
 </main>
 <dialog id="viewer" aria-labelledby="caption">
   <div class="bar">
+    <button type="button" class="language" data-language lang="en" aria-label="Switch to English">EN</button>
     <button id="prev" aria-label="Önceki eser"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <div aria-live="polite"><h2 id="caption"></h2><span id="position"></span></div>
     <button id="next" aria-label="Sonraki eser"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
