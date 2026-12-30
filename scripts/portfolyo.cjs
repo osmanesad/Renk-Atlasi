@@ -49,7 +49,9 @@ for(const work of all) {
   <title>${name} — Ayşegül Dağ</title>
   <meta name="description" content="${alt}">
   ${meta(work)}
-  <link rel="icon" href="../malzeme/gul-pembe.webp">
+  <meta name="theme-color" content="#f6f1e8">
+  <link rel="icon" type="image/png" sizes="180x180" href="../malzeme/ad-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../malzeme/ad-180.png">
   <link rel="stylesheet" href="../css/sayfa.css">
   <script defer src="../eserler/katalog.js"></script>
   <script defer src="../js/model.js"></script>

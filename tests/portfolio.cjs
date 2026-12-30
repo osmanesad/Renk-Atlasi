@@ -92,3 +92,16 @@ for (const work of works) {
   }
 }
 console.log('PASS: static detail pages, Unicode slugs, 100+ IDs, metadata, sitemap, thumbnails and social images');
+
+function checkIcons(markup) {
+  assert.match(markup, /rel="apple-touch-icon"[^>]+ad-180\.png/);
+  for(const [,control] of markup.matchAll(/<(?:button|a)\b[^>]*>([\s\S]*?)<\/(?:button|a)>/g)) {
+    assert.doesNotMatch(control.replace(/<[^>]+>/g,''),/[←↑→↗×−+\uFE0F]/u);
+  }
+  for (const id of ['prev','next','close','copy']) {
+    assert.ok(markup.match(new RegExp('id="'+id+'"[^>]*><svg class="icon')));
+  }
+}
+checkIcons(html);
+for (const work of works) checkIcons(read(model.path(work)));
+console.log('PASS: vector controls and mobile home screen icon');

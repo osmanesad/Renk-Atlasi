@@ -1,14 +1,20 @@
-# Ayşegül Dağ portfolyosu · Revizyon 2.0
+# Ayşegül Dağ portfolyosu · Revizyon 2.1
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-rev2-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
+`ayseguldag-rev21-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
 
 ## Portfolyo
 
 Eserler bölümünde altışar çalışma gösterilir. Filtreler 5 tuval ile 42 kâğıt çalışmasını ayrı incelemeye imkân verir. Görüntüleyicide sağ ve sol oklarla ya da telefonda yana kaydırarak geçiş yapılır. Tuvalin farklı açıları, yatay kaydırılabilen küçük görsellerden seçilir. Görüntüleyiciyi kapatınca veya tarayıcıda geri gidince galeride son bakılan eser odaklanır ve etkin filtre korunur. Her eserin görsel betimlemesi katalogdaki `alt` alanında bulunur. Instagram bağlantıları Ayşegül’ün mevcut @lulashel profiline gider.
+
+## Renkler ve mobil simgeler
+
+Ana renkler `css/sayfa.css` başındaki değişkenlerde, kâğıt katmanları ve bölüm renkleri `css/kagit.css` içinde bulunur. Tasarım fildişi, adaçayı, pudra ve mürdüm tonlarını kullanır. Boyama renkleri ve eserler özgün halleriyle korunur.
+
+Menüde, sekmede ve mobil ana ekranda `malzeme/ad-180.png` kullanılır. Kontrollerdeki oklar ve araç simgeleri satır içi SVG olarak çizilir. Görüntüleyici değiştiğinde `node scripts/portfolyo.cjs` komutu aynı kontrolleri statik eser sayfalarına da taşır.
 
 ## Katalog ve paylaşım
 

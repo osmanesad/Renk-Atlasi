@@ -43,7 +43,7 @@ async function check(browser,width,height) {
     },selector);
     assert.deepEqual(report,{overflow:false,overlap:false,small:false},stage+' '+width+' '+JSON.stringify(report));
   };
-  await layout('hero','nav a,.instagram,.desk button,.down');
+  await layout('hero','.brand,nav a,.instagram,.desk button,.down');
   assert.deepEqual(await page.locator('.desk button').evaluateAll(items=>items.map(i=>i.dataset.work)),['kagit-17','tuval-01','kagit-36']);
   const tap = selector => mobile ? page.tap(selector) : page.click(selector);
   const pause = () => page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -120,6 +120,16 @@ async function check(browser,width,height) {
   await tap('#try');
   assert.equal(await page.locator('#materials button').count(),12);
   await tap('#materials button:has-text("Ruj")');
+  const verifyIcons = async selectors => {
+    for(const selector of selectors) {
+      const button = page.locator(selector);
+      assert.equal(await button.locator('svg.icon:visible').count(),1,selector);
+      const rect = await button.boundingBox();
+      assert.ok(rect.width>=43.9 && rect.height>=43.9,selector+' must have a 44px target');
+    }
+  };
+  await verifyIcons(['#options','#undo','#clear','#done']);
+  if (mobile) await verifyIcons(['#tap','#draw']);
   await layout('paint','#colors button,#options,#tap,#draw,#actions button');
   if (mobile && chrome) {
     // A tap during inertial scrolling stops the fling instead of selecting a tool.
@@ -169,6 +179,7 @@ async function check(browser,width,height) {
   assert.ok(await ink());
   await tap('.two');
   assert.equal(await page.isVisible('#layer'),false);
+  await verifyIcons(['#prev','#next','#close','#copy','.links a']);
   assert.match(await page.getAttribute('#large','src'),/^eserler\/tuval\//);
   await tap('#close');
   await page.waitForSelector('#viewer',{state:'hidden'});

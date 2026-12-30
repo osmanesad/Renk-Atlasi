@@ -271,13 +271,12 @@
     $('mode').hidden = !active;
     $('actions').hidden = !active&&!marks.length&&!undoClear;
     $('done').hidden = !active&&!open&&!undoClear;
-    $('done').textContent = active ? 'Bitir' : 'Kapat';
+    $('done').querySelector('span').textContent = active ? 'Bitir' : 'Kapat';
     $('clear').hidden = !active&&!marks.length;
-    $('undo').textContent = undoClear ? 'Temizlemeyi geri al' : 'Geri al';
+    $('undo').querySelector('span').textContent = undoClear ? 'Temizlemeyi geri al' : 'Geri al';
     kit.classList.toggle('edited',!$('actions').hidden);
     $('options').setAttribute('aria-expanded',open);
     $('options').querySelector('b').textContent = open ? 'Kapat' : 'Malzemeler';
-    $('options').querySelector('span').textContent = open?'−':'+';
     $('selected').textContent = tool;
     $('undo').disabled = !marks.length&&!undoClear;
     $('clear').disabled = !marks.length;
