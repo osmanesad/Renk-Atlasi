@@ -1,12 +1,15 @@
 @font-face{font-family:Caveat;src:url(../yazi/caveat-tr.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(../yazi/nunito-tr.woff2) format("woff2");font-weight:400 650;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../yazi/fraunces-tr.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../yazi/fraunces-tr-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 :root{
   --paper:#f6f1e8;--ink:#361f2b;--berry:#843953;--clay:#ab644f;--sage:#365e55;
   --light:#fff8ed;--blush:#ebcaba;--night:#21191f;
-  --hand:Caveat,cursive;--serif:Georgia,"Times New Roman",serif;
+  --hand:Caveat,cursive;--serif:Fraunces,Georgia,serif;--sans:Nunito,"Helvetica Neue",Arial,sans-serif;
   scroll-behavior:smooth;scroll-padding-top:68px
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 "Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:430 16px/1.5 var(--sans)}
 .strip::before,#tools::before,#actions::before{
   content:"";position:fixed;inset:0;pointer-events:none;background:url(../malzeme/doku.webp);
   mix-blend-mode:multiply;opacity:.14;z-index:0
@@ -20,7 +23,7 @@ img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .icon{display:inline-block;flex:none;width:22px;height:22px;stroke-width:1.7;pointer-events:none}
 p,h1,h2{margin:0}
-h2{font:400 clamp(46px,5.4vw,94px)/1.08 var(--serif);letter-spacing:-.047em}
+h2{font:400 clamp(46px,5.4vw,94px)/1.14 var(--serif);letter-spacing:-.024em;text-wrap:balance}
 header.pinned{background:var(--paper);box-shadow:0 1px 0 #361f2b1a;padding-block:8px}
 header{display:flex;position:fixed;top:0;z-index:10;align-items:center;justify-content:space-between;width:100%;padding:clamp(18px,3.6vh,50px) 4vw}
 .brand,.instagram,nav{display:flex;align-items:center;gap:9px}
@@ -28,7 +31,7 @@ header{display:flex;position:fixed;top:0;z-index:10;align-items:center;justify-c
 .brand img{width:38px;border-radius:7px}
 .instagram .icon{width:23px;height:23px}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(26px,4vw,80px)}
-nav a,.instagram{position:relative;font-size:15px;font-weight:500;letter-spacing:.025em;padding:10px 0}
+nav a,.instagram{position:relative;font-size:16px;font-weight:550;letter-spacing:.005em;padding:10px 0}
 nav a:after,.write:after,#iletisim a:after{content:"";position:absolute;left:-5%;right:-5%;bottom:4px;height:3px;background:var(--berry);clip-path:polygon(0 50%,12% 30%,90% 0,100% 65%,64% 53%,19% 100%);transform:rotate(-2deg) scaleX(0);transition:transform .2s}
 nav a[aria-current]:after,.write:after,#iletisim a:after{transform:rotate(-2deg)}
 @media(hover:hover){nav a:hover:after{transform:rotate(-2deg)}}
@@ -43,7 +46,7 @@ nav a[aria-current]:after,.write:after,#iletisim a:after{transform:rotate(-2deg)
 .one:after{content:"";position:absolute;top:0;left:50%;width:35%;aspect-ratio:3;background:url(../onizleme/bant.webp) 50% 54%/100% auto;transform:translate(-50%,-50%) rotate(-4deg)}
 .signature{width:min(38%,60svh);position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-3deg);pointer-events:none}
 .signature h1{position:relative}
-.signature p{display:flex;gap:.74em;justify-content:center;align-items:center;font:italic 400 clamp(20px,1.75vw,35px)/1.28 var(--serif);letter-spacing:-.02em;transform:rotate(3deg);margin-top:5%}
+.signature p{display:flex;gap:.58em;justify-content:center;align-items:center;font:italic 400 clamp(20px,1.75vw,35px)/1.28 var(--serif);letter-spacing:-.02em;transform:rotate(3deg);margin-top:5%}
 .signature i{width:.28em;height:.3em;border-radius:52% 35% 65% 40%;background:var(--clay)}
 .signature i+i{background:var(--sage)}
 .stroke{
@@ -52,7 +55,7 @@ nav a[aria-current]:after,.write:after,#iletisim a:after{transform:rotate(-2deg)
   -webkit-mask:url(../onizleme/firca.webp) center / 100% 100% no-repeat;
   mask:url(../onizleme/firca.webp) center / 100% 100% no-repeat
 }
-.down{position:absolute;bottom:12%;left:50%;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:center;height:54px;width:168px;font:700 28px/1 var(--hand);padding:0 6px 10px;white-space:nowrap}
+.down{position:absolute;bottom:12%;left:50%;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:center;height:54px;width:168px;font:600 28px/1 var(--hand);padding:0 6px 10px;white-space:nowrap}
 .down svg{position:absolute;inset:4px 0;width:100%;height:auto;stroke-width:2.8;color:var(--berry)}
 .down:hover svg{color:var(--sage)}
 #calismalar{padding:56px 0 100px;text-align:center}
@@ -77,14 +80,14 @@ nav a[aria-current]:after,.write:after,#iletisim a:after{transform:rotate(-2deg)
 #range{font-size:.9em}
 #try{display:inline-flex;gap:9px;align-items:center;padding:10px 12px;margin-top:18px;font-weight:500;font-size:17px;min-height:46px}
 #try .icon{width:24px;height:24px;color:var(--berry)}
-.write,#iletisim a{font:italic 400 29px/1.55 var(--serif);position:relative;margin:15px 0}
+.write,#iletisim a{font:italic 400 28px/1.6 var(--serif);position:relative;margin:15px 0}
 #aysegul{display:flex;align-items:center;justify-content:center;gap:9%;padding:110px 8vw}
 .portrait{position:relative;width:min(40%,540px);aspect-ratio:1}
 .portrait .paper:first-child{top:0;left:4%;width:60%;--r:-9deg}
 .portrait .paper:nth-child(2){bottom:0;right:0;width:44%;--r:11deg}
 #aysegul>div+div{max-width:520px;width:48%}
-#aysegul h2{font-size:clamp(38px,4.3vw,74px);margin-bottom:28px}
-#aysegul p,#iletisim p{margin:16px 0;line-height:1.6;font-size:clamp(17px,1.45vw,21px);letter-spacing:0}
+#aysegul h2{font-size:clamp(35px,4.1vw,70px);margin-bottom:28px}
+#aysegul p,#iletisim p{margin:16px 0;line-height:1.65;font-size:clamp(17px,1.4vw,21px);text-wrap:pretty}
 #iletisim{text-align:center;position:relative;padding:60px 8% 22px}
 #iletisim h2{font-style:italic}
 #iletisim p{max-width:490px;margin:30px auto 0}
@@ -106,7 +109,7 @@ dialog button:hover,dialog a:hover{color:var(--blush)}
 .bar button:active,.bar button:hover{background:#fff8ed15;border-color:currentColor}
 #prev svg{transform:rotate(180deg)}
 #close{background:#fff8ed0a;position:absolute;right:3vw}
-#caption{font-size:28px;font-style:italic;letter-spacing:-.025em}
+#caption{font-size:27px;font-style:italic;letter-spacing:-.015em}
 .bar>div{min-width:115px;text-align:center}
 #position{font-size:12px;letter-spacing:.08em;color:#e0ced3}
 #zoom[aria-pressed=false]{touch-action:pan-y pinch-zoom}
@@ -125,7 +128,7 @@ dialog button:hover,dialog a:hover{color:var(--blush)}
 .links{display:flex;align-items:center;gap:24px;font-size:15px}
 .links a,#copy{display:flex;align-items:center;min-height:44px;text-decoration:none}
 #shareStatus:empty{display:none}
-#manual{width:min(420px,95%);padding:8px;font-size:16px}
+#manual{width:min(420px,95%);padding:8px;font:inherit}
 #metadata{max-height:18dvh;max-width:75ch;overflow:auto;line-height:1.5;font-size:15px}
 #caption{max-width:52vw;overflow-wrap:anywhere;max-height:13dvh;overflow:auto}
 .privacy{max-width:34em;margin:4px auto 18px;font-size:15px;line-height:1.5;padding:0 12px}
@@ -138,7 +141,7 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
 @media(max-width:950px){
   .instagram span{display:none}
   .brand img{width:33px}
-  .signature p{font-size:20px;white-space:nowrap}
+  .signature p{font-size:clamp(16px,2.15vw,20px);white-space:nowrap}
 }
 @media(max-aspect-ratio:1/1){
   .signature{width:min(56%,41svh);top:49%}
@@ -148,13 +151,13 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
   .down{bottom:14%;left:32%}
 }
 @media(max-width:680px){
-  nav{gap:clamp(12px,4vw,24px);position:static;transform:none}
+  nav{gap:clamp(10px,3.7vw,24px);position:static;transform:none}
   nav a{font-size:clamp(14px,3.8vw,16px);letter-spacing:0}
   .brand img{width:31px;border-radius:6px}
   nav a{min-width:44px}
   header,header.pinned{padding:7px 2.5vw}
   .signature{width:min(77%,37svh);top:49%}
-  .signature p{font-size:clamp(16px,4.55vw,22px)}
+  .signature p{font-size:clamp(15px,4.35vw,21px)}
   .one{width:min(32%,15.5svh);top:12%}
   .two{width:min(43%,24svh);top:13%}
   .three{width:min(33%,18svh);bottom:7%;right:8%}
@@ -171,9 +174,9 @@ header a,footer a{min-height:44px;display:inline-flex;align-items:center;justify
   #iletisim{padding:48px 8% 14px}
   footer{flex-direction:column;gap:4px}
   .bar{gap:4px;padding-right:43px}
-  #caption{max-width:40vw;font-size:25px}
+  #caption{max-width:40vw;font-size:23px}
   .bar>div{min-width:95px}
-  .links{gap:clamp(10px,5vw,24px);font-size:clamp(13px,3.6vw,15px)}
+  .links{gap:clamp(10px,3.6vw,24px);font-size:clamp(13px,3.6vw,15px)}
   .links a,#copy{gap:5px}
   .links .icon{width:18px;height:18px}
   #pages button{gap:4px;padding:0 3px}

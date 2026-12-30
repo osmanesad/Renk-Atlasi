@@ -1,14 +1,20 @@
-# Ayşegül Dağ portfolyosu · Revizyon 2.1
+# Ayşegül Dağ portfolyosu · Revizyon 2.2
 
 Yeni sitenin web kökü `ayseguldag/`. Önceki tasarım `aysegul-studio/` içinde, iki oyun `public/` içinde duruyor. Portfolyo tek başına çalışır. Bağlantılar, fontlar ve görseller göreli yollarla yüklenir. Instagram’a yalnızca bağlantı açıldığında gidilir.
 
 Yerel önizleme için proje kökünde `npm run studio` çalıştırıp [siteyi aç](http://127.0.0.1:8080/). Windows PowerShell betik çalıştırmayı kısıtlıyorsa `npm.cmd run studio` kullanılabilir. Sunucuda Node.js, Python veya derleme gerekmiyor.
 
-`ayseguldag-rev21-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
+`ayseguldag-rev22-cpanel.zip` arşivinin kökünde `index.html` bulunur. Üretime geçerken mevcut sitenin yedeğini alıp arşivin içeriğini alan adının web köküne açabilirsin. Paket oyunları, eski siteyi ve sunucu ayarlarını içermez.
 
 ## Portfolyo
 
 Eserler bölümünde altışar çalışma gösterilir. Filtreler 5 tuval ile 42 kâğıt çalışmasını ayrı incelemeye imkân verir. Görüntüleyicide sağ ve sol oklarla ya da telefonda yana kaydırarak geçiş yapılır. Tuvalin farklı açıları, yatay kaydırılabilen küçük görsellerden seçilir. Görüntüleyiciyi kapatınca veya tarayıcıda geri gidince galeride son bakılan eser odaklanır ve etkin filtre korunur. Her eserin görsel betimlemesi katalogdaki `alt` alanında bulunur. Instagram bağlantıları Ayşegül’ün mevcut @lulashel profiline gider.
+
+## Yazı tipleri
+
+Menü, gövde metinleri ve araçlar [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) kullanır. Başlıklar ve eser adları için [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) ailesinin düz ve italik biçimleri kullanılır. Ayşegül Dağ isim görseli korunur. Eserleri gör bağlantısı ve atölye yönergelerinde Caveat kullanılır.
+
+Fontlar `yazi/` dizininden yüklenir. WOFF2 dosyaları Türkçe karakterler dahil Latin harflerini içerir. Nunito için 400–650 ağırlık aralığı, Fraunces için 390 ağırlık, 36 optik boyut, 65 yumuşaklık ve 0 WONK ayarı kullanıldı. İki ailenin OFL lisansları aynı dizindedir.
 
 ## Renkler ve mobil simgeler
 

@@ -31,7 +31,18 @@ async function check(browser,width,height) {
     Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copied=url}}});
   });
   await page.goto('http://studio.test/index.html');
-  await page.evaluate(()=>document.fonts.ready);
+  const typography = await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const sample = 'Ayşegül DAĞ İletişim Çığ Öykü';
+    const faces = await Promise.all(['430 17px Nunito','400 35px Fraunces','italic 400 46px Fraunces']
+      .map(spec=>document.fonts.load(spec,sample)));
+    return {
+      loaded:faces.every(list=>list.length>0 && list.every(f=>f.status==='loaded')),
+      body:getComputedStyle(document.body).fontFamily.split(',')[0],
+      heading:getComputedStyle(document.querySelector('#calismalar h2')).fontFamily.split(',')[0]
+    };
+  });
+  assert.deepEqual(typography,{loaded:true,body:'Nunito',heading:'Fraunces'});
   const layout = async (stage,selector)=>{
     const report = await page.evaluate(selector=>{
       const boxes = [...document.querySelectorAll(selector)].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());

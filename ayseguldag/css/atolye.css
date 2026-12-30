@@ -16,7 +16,7 @@
 #colors button:hover{transform:translateY(-4px) rotate(8deg)}
 #colors [aria-pressed=true]:after{content:"";position:absolute;inset:0 -2px;border:2px solid;border-radius:47% 56% 55% 42%;transform:rotate(-25deg)}
 #colors img{pointer-events:none}
-#options{border-left:1px solid #bdb6a9;margin-left:16px;padding-left:18px;display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:-.03em;min-height:44px}
+#options{border-left:1px solid #bdb6a9;margin-left:16px;padding-left:18px;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:0;min-height:44px}
 #options[aria-expanded=true] .sliders,#options[aria-expanded=false] .cross,
 .painting #done .cross,body:not(.painting) #done .check{display:none}
 #kit button .icon{width:20px;height:20px}
@@ -25,7 +25,7 @@
 #tools{position:absolute;bottom:calc(100% + 7px);width:100%;flex-direction:column;max-height:min(60svh,calc(100dvh - 200px - env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;justify-content:flex-start;padding:15px}
 #tools p,#status{font:600 22px/1.15 var(--hand);text-align:center}
 #materials{display:flex;flex-wrap:wrap;justify-content:center;width:100%;margin-top:12px}
-#materials button{width:25%;font:600 14px Arial,sans-serif;padding:6px 0;border:2px solid transparent}
+#materials button{width:25%;font:550 14px/1.25 var(--sans);padding:6px 0;border:2px solid transparent}
 #materials canvas{display:block;width:55px;height:44px;margin:0 auto 3px;pointer-events:none}
 #materials [aria-pressed=true],#materials button:hover{border-color:var(--berry);border-radius:10px}
 #actions,#mode{gap:10px;padding:0 10px;font-size:15px;background:var(--light);display:flex;align-items:center;justify-content:space-between}
@@ -47,7 +47,7 @@
 .edited:not(.compact) #actions{justify-content:center}
 .painting #actions{justify-content:space-between}
 #actions button:disabled{color:#716d65;cursor:default}
-#selected{margin-right:auto;font:700 23px var(--hand)}
+#selected{margin-right:auto;font:600 23px var(--hand)}
 #done{background:var(--ink);color:var(--light);padding:3px 15px;border-radius:8px}
 #status:not(:empty){position:absolute;bottom:calc(100% + 6px);background:var(--light);padding:6px;width:100%}
 .expanded #status{display:none}
